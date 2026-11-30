@@ -80,10 +80,13 @@ add_action( 'after_setup_theme', function () {
  */
 function verto_brand_url( string $brand ): string {
 	$defaults = [
-		'verto'      => 'https://verto-wp.on-forge.com',
-		'edison-lux' => 'https://edisonlux-wp.on-forge.com',
-		'modulr'     => 'https://modulr-wp.on-forge.com',
-		'vertek'     => 'https://vertek-wp.on-forge.com',
+		// Go-live (Nov 2026): production domains, non-www. The group link
+		// points at vertopeople.com – the live group presence, and the
+		// domain the new group site takes over at its own cutover.
+		'verto'      => 'https://vertopeople.com',
+		'edison-lux' => 'https://edison-lux.com',
+		'modulr'     => 'https://modulrglobal.com',
+		'vertek'     => 'https://vertekglobal.com',
 	];
 	$urls = wp_parse_args( (array) get_option( 'verto_brand_urls', [] ), $defaults );
 	$urls = apply_filters( 'verto/brand_urls', $urls );
