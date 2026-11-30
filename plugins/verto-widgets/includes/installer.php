@@ -2491,12 +2491,12 @@ class Verto_Installer {
 				// Nov 2026 (Alex, round 18): the client's own sector photos on
 				// the cards (Edison-style), cropped from their supplied mock.
 				'specialisms' => [
-					[ 'icon' => 'gauge',       'image' => 'vertek_spec_fluidpower',  'title' => 'Fluid Power',                      'description' => 'Pumps, seals, valves and hydraulics – plus pneumatics, actuation, filtration and flow control.' ],
+					[ 'icon' => 'gauge',       'image' => 'vertek_spec_fluidpower',  'title' => 'Fluid Power',                      'description' => 'Pumps, seals, valves and hydraulics, plus pneumatics, actuation, filtration and flow control.' ],
 					[ 'icon' => 'cog',         'image' => 'vertek_spec_hvac',        'title' => 'HVAC',                             'description' => 'Air handlers, ventilation, refrigeration, heat pumps, boilers, plumbing and aftermarket.' ],
-					[ 'icon' => 'line-chart',  'image' => 'vertek_spec_defense',     'title' => 'Defense & Advanced Manufacturing', 'description' => 'Defence, aerospace, space, semiconductor and robotics – ITAR and clearance handled.' ],
+					[ 'icon' => 'line-chart',  'image' => 'vertek_spec_defense',     'title' => 'Defense & Advanced Manufacturing', 'description' => 'Defence, aerospace, space, semiconductor and robotics, with ITAR and clearance handled.' ],
 					[ 'icon' => 'cpu',         'image' => 'vertek_spec_automation',  'title' => 'Industrial Automation',            'description' => 'Sensors, PLCs, HMI, connectors, automated machinery and conveyors.' ],
 					[ 'icon' => 'factory',     'image' => 'vertek_spec_cnc',         'title' => 'CNC & Metalworking',               'description' => 'Cutting tools, workholding, toolholding, metrology, CMM and metalworking.' ],
-					[ 'icon' => 'thermometer', 'image' => 'vertek_spec_compressors', 'title' => 'Compressors',                      'description' => 'Air and gas compression – rotary screw, centrifugal and reciprocating – sales, service and engineering.' ],
+					[ 'icon' => 'thermometer', 'image' => 'vertek_spec_compressors', 'title' => 'Compressors',                      'description' => 'Air and gas compression across rotary screw, centrifugal and reciprocating, covering sales, service and engineering.' ],
 				],
 				/* ── Round 10: curated real feedback (client's Canva doc, Sep
 				      2026), lightly cleaned only (typos/spacing, meaning
