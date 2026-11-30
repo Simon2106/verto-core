@@ -1866,8 +1866,9 @@ class Verto_Installer {
 			[ 'Charity & fundraising', "July 2026 saw us hold our 2nd charity gala, this time for Maeve's Mission, following the 2023 gala that raised £15,504 for the Amelia-Mae Foundation.", 'gala_02', 'Black-tie group at the charity gala', 'charity_film', 'charity_film_poster' ],
 			// Round 37 (Nov 2026, Alex): his two DE&I photos as a pair; the
 			// one-line description follows in his next email.
-			// Round 51 (Alex): description out ('waffle') – his copy follows.
-			[ 'DE&I commitments', '', [ 'dei_01', 'dei_02' ], 'A DE&I session in the Verto office', null, null ],
+			// Round 66 (Nov 2026): Charlotte's description, condensed to card
+			// length around the line Alex green-highlighted.
+			[ 'DE&I commitments', "Hiring on ability, progressing on results. We sit on both sides of the hiring process, so we make sure everyone involved feels heard, understood and supported. From monthly AIANY Women in Architecture sessions to our transparent salary survey and fundraising for 261 Fearless, advancing women in leadership is a particular focus.", [ 'dei_01', 'dei_02' ], 'A DE&I session in the Verto office', null, null ],
 		];
 		$html = '<div class="verto-community">';
 		foreach ( $cards as [ $title, $body, $mkey, $alt, $vkey, $pkey ] ) {
