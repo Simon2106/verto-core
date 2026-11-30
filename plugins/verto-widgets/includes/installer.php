@@ -2364,7 +2364,7 @@ class Verto_Installer {
 				// Oct 2026 round: European wording, shorter hero (pad band), stat
 				// card beside the copy (CSS).
 				'about_hero' => [ 'pre' => 'One sector.', 'accent' => "\nUS & European Energy.", 'post' => '', 'eyebrow' => '', 'pad' => 'band' ],
-				'about_hero_body' => 'Energy is all we do – and why clients and candidates across the US and European markets make Edison Lux their first call.',
+				'about_hero_body' => 'Energy is all we do, and why clients and candidates across the US and European markets make Edison Lux their first call.',
 				'about_hero_stat_cta' => [ 'text' => 'Our solutions', 'url' => '/clients' ],
 				// Copy doc page 7: "The story behind" becomes From vision to
 				// reality, with the client's four paragraphs; the story stat rail
@@ -3176,7 +3176,8 @@ class Verto_Installer {
 				'image'     => self::media_setting( $media, [ 'edison-lux' => 'edison_epc_v2', 'vertek' => 'insight_fluidpower', 'modulr' => 'modulr_spec_architecture' ][ $brand ] ?? $c['hero']['image'] ),
 				'image_alt' => [ 'edison-lux' => 'Cranes over an EPC construction site', 'vertek' => 'Hydraulic manifold and hoses on a fluid power assembly', 'modulr' => 'An architecture studio at work' ][ $brand ] ?? $c['hero']['alt'],
 				// Nov 2026 (Alex): colour beats black-and-white on Vertek.
-				'grayscale' => 'vertek' === $brand ? '' : 'yes',
+				// Round 68 (Alex): Edison keeps the colour EPC shot too.
+				'grayscale' => in_array( $brand, [ 'vertek', 'edison-lux' ], true ) ? '' : 'yes',
 				'panel_bg'  => '#ffffff',
 				'stats'     => [
 					[ '_id' => self::eid(), 'value' => '94%', 'label' => 'Clients hire with us a second time' ],

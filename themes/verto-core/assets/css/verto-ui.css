@@ -2438,7 +2438,12 @@ body.verto-brand-verto .verto-intro h1.verto-display-2 ~ p.verto-intro__body:las
 /* 1. Specialist band: the consultant's name/role read clearly on the dark
    band ("writing too dark"). */
 .verto-specialist__name { color: #fff; font-style: normal; }
-.verto-specialist__role { color: color-mix(in oklab, #fff 72%, transparent); }
+.verto-specialist__role { color: color-mix(in oklab, #fff 72%, transparent); font-style: normal; }
+/* Round 68 (Alex): the theme italicises figcaptions – not here; and the
+   name/role switch instantly during the face rotation so two consultants'
+   names never overlap mid-crossfade (only the photos fade). */
+.verto-specialist__face figcaption { font-style: normal; opacity: 0; transition: none; }
+.verto-specialist__face.is-active figcaption { opacity: 1; }
 /* 2. Edison team strips take the ModulR one-line scale. */
 body.verto-brand-edison-lux .vbs-team { padding-block: 3.5rem; }
 @media (min-width: 1024px) {
@@ -2582,3 +2587,13 @@ body.verto-brand-verto section:has(.verto-team--leaders) .verto-intro__body { ma
 /* Round 59 (Nov 2026, Alex): ModulR audience cards – the two paragraphs
    start in line even though the headings wrap differently. */
 @media (min-width: 768px) { body.verto-brand-modulr .vbs-aud__headline { min-height: calc(3 * 1.25em); } }
+
+/* Round 67 (Nov 2026, Alex): Edison "From vision to reality" – the
+   narrative sits in a card (like Vertek's story panel) and the paragraph
+   gaps close up so the column reads as one piece. */
+body.verto-brand-edison-lux .vbs-story__narr {
+  background: #fff; border: 1px solid var(--border); border-radius: 0.75rem;
+  padding: 2rem 2.25rem; box-shadow: 0 24px 60px -45px rgba(0,0,0,0.3);
+}
+body.verto-brand-edison-lux .vbs-story__paras { gap: 1rem; font-size: 1.0625rem; line-height: 1.7; }
+body.verto-brand-edison-lux .vbs-story__narr { gap: 1.75rem; }
