@@ -2153,14 +2153,14 @@ class Verto_Installer {
 				'audiences' => [
 					'company' => [
 						'headline' => "Your next project is out there. It just isn't advertised.",
-						'body'     => "Whether you're scaling a data centre programme or shaping a skyline, one conversation opens doors that don't exist yet. Considered introductions, never resumes into the void, and discretion as standard.",
-						'bullets'  => "Curated introductions, not mass outreach\nConfidential and NDA-grade search handled as standard\nProject team builds – contract and permanent\nLong-game relationships across the project pipeline",
+						'body'     => "Whether you're scaling a data centre project or shaping a skyline, one conversation opens doors that don't exist yet. Considered introductions, never resumes into the void, and discretion as standard.",
+						'bullets'  => "Curated introductions\nConfidential and NDA-grade search handled as standard\nProject team builds, contract or permanent\nLong-game relationships across the project pipeline",
 						'cta'      => 'Scale your project team',
 					],
 					'candidate' => [
 						'headline' => 'The best projects are rarely advertised.',
 						'body'     => 'The best talent is rarely searching. Modulr exists in that gap, making precise, considered introductions rather than firing resumes into the void, and protecting reputations on every engagement.',
-						'bullets'  => "Data centre, colocation, architecture and MEP opportunities\nExclusive, often NDA-protected briefs\nCareer trajectory advice across the full project lifecycle\nDiscreet, considered, never transactional",
+						'bullets'  => "Data centre, facilities management, architecture and MEP opportunities\nExclusive, often NDA-protected briefs\nCareer trajectory advice across the full project lifecycle\nDiscreet, considered, never transactional",
 						'cta'      => 'Find your next project',
 					],
 				],
@@ -2173,7 +2173,7 @@ class Verto_Installer {
 				'positioning' => 'Modulr connects the very best talent in Data Centres and Architecture with the companies building the future. Covering both the USA and Europe.',
 				'what_we_do' => [
 					'headline'   => 'Connecting talent with the right projects.',
-					'paragraphs' => "Data centres, colocation and edge, architecture, MEP engineering and the full concept-to-commissioning lifecycle – this is where our network runs deepest. Every consultant works one part of the built environment, not the whole map.\n\nFor project directors, developers and practice principals, we operate as a discreet extension of the leadership team – considered introductions rather than resumes into the void, with NDA-grade discretion as standard.",
+					'paragraphs' => "Data Centre Construction & Engineering, Facilities Management & Architecture, and the full concept-to-completion lifecycle: this is where our network runs deepest. Every consultant works one part of the built environment, not the whole map.\n\nFor project directors, developers and practice principals, we operate as a discreet extension of the leadership team. Considered introductions rather than resumes into the void, with NDA-grade discretion as standard.",
 				],
 				'proof' => [
 					'Trusted by global operators, developers and celebrated practices',
