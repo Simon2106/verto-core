@@ -1233,6 +1233,43 @@ class Verto_Vincere {
 			}
 		}
 		update_post_meta( $post_id, '_product_area_checked', '1' );
+		// Dec 2026 (Alex): Vincere now carries one specialism dropdown per
+		// brand ("Edison Lux" / "ModulR Global" / "Vertek", six fixed options
+		// each - picked when the job is posted). The selected label becomes
+		// the job's product area, overriding the legacy free-text tag, so the
+		// board chips filter on the exact vocabulary.
+		$spec_defs = self::specialism_field_defs();
+		$specs     = [];
+		foreach ( (array) $rows as $sp_row ) {
+			if ( ! is_array( $sp_row ) ) {
+				continue;
+			}
+			$sp_key = (string) ( $sp_row['key'] ?? '' );
+			if ( '' === $sp_key || ! isset( $spec_defs[ $sp_key ] ) ) {
+				continue;
+			}
+			$sp_vals = [];
+			foreach ( [ 'field_value_ids', 'field_values', 'field_value', 'values', 'value' ] as $vk ) {
+				if ( ! isset( $sp_row[ $vk ] ) ) {
+					continue;
+				}
+				foreach ( (array) $sp_row[ $vk ] as $v ) {
+					if ( is_array( $v ) ) {
+						$v = $v['value'] ?? ( $v['label'] ?? ( $v['id'] ?? '' ) );
+					}
+					$v = trim( (string) $v );
+					if ( '' !== $v ) {
+						$sp_vals[] = $spec_defs[ $sp_key ]['options'][ $v ] ?? $v;
+					}
+				}
+				if ( $sp_vals ) {
+					break;
+				}
+			}
+			if ( $sp_vals ) {
+				$specs[ $spec_defs[ $sp_key ]['brand'] ] = sanitize_text_field( implode( ', ', array_unique( $sp_vals ) ) );
+			}
+		}
 		foreach ( (array) $rows as $row ) {
 			if ( ! is_array( $row ) ) {
 				continue;
@@ -1276,6 +1313,68 @@ class Verto_Vincere {
 			update_post_meta( $post_id, '_brand_raw', $value );
 			break;
 		}
+		if ( $specs ) {
+			$now_brand = (string) get_post_meta( $post_id, '_brand', true );
+			$spec_text = $specs[ $now_brand ] ?? (string) reset( $specs );
+			if ( '' !== $spec_text ) {
+				update_post_meta( $post_id, '_product_area', $spec_text );
+			}
+		}
+	}
+
+	/**
+	 * Dec 2026: tenant-level definitions of the three per-brand specialism
+	 * dropdowns ("Edison Lux" / "ModulR Global" / "Vertek") - field key ->
+	 * [ brand slug, option-id -> label map ]. Same endpoints and cache
+	 * policy as the website-sector definition (12h, short negative cache).
+	 */
+	private static function specialism_field_defs() {
+		$cached = get_transient( 'verto_vincere_spec_defs' );
+		if ( is_array( $cached ) ) {
+			return $cached;
+		}
+		$defs = [];
+		foreach ( [ 'customfields/position', 'position/customfields', 'customfields?entity_type=POSITION' ] as $ep ) {
+			$json = self::api_get( $ep );
+			if ( is_wp_error( $json ) || ! is_array( $json ) ) {
+				continue;
+			}
+			$rows = $json['data'] ?? ( $json['items'] ?? $json );
+			foreach ( (array) $rows as $row ) {
+				if ( ! is_array( $row ) ) {
+					continue;
+				}
+				$name  = strtolower( self::field_text( $row['name'] ?? ( $row['field_name'] ?? ( $row['label'] ?? '' ) ) ) );
+				$brand = '';
+				if ( false !== strpos( $name, 'edison' ) ) {
+					$brand = 'edison-lux';
+				} elseif ( false !== strpos( $name, 'modulr' ) ) {
+					$brand = 'modulr';
+				} elseif ( false !== strpos( $name, 'vertek' ) ) {
+					$brand = 'vertek';
+				}
+				if ( '' === $brand || '' === (string) ( $row['key'] ?? '' ) ) {
+					continue;
+				}
+				$options = [];
+				foreach ( [ 'field_values', 'options', 'values', 'choices' ] as $ok ) {
+					foreach ( (array) ( $row[ $ok ] ?? [] ) as $opt ) {
+						if ( is_array( $opt ) && isset( $opt['id'] ) ) {
+							$label = self::field_text( $opt['value'] ?? ( $opt['label'] ?? ( $opt['name'] ?? '' ) ) );
+							if ( '' !== $label ) {
+								$options[ (string) $opt['id'] ] = $label;
+							}
+						}
+					}
+				}
+				$defs[ (string) $row['key'] ] = [ 'brand' => $brand, 'options' => $options ];
+			}
+			if ( $defs ) {
+				break;
+			}
+		}
+		set_transient( 'verto_vincere_spec_defs', $defs, $defs ? 12 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS );
+		return $defs;
 	}
 
 	/**

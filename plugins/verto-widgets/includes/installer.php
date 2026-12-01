@@ -760,7 +760,7 @@ class Verto_Installer {
 	// assets/blogs/{brand}.json (parsed from their Drive PDF + thumbnail
 	// drops). Bump when a new batch lands; entries are keyed so re-runs
 	// never duplicate.
-	const BLOG_POSTS  = 'blogs-0.22.78';
+	const BLOG_POSTS  = 'blogs-0.22.95';
 
 	/**
 	 * Versioned team-photo migration. Round 9, item 22 (photos-0.21.0): the
@@ -841,7 +841,17 @@ class Verto_Installer {
 			$key = (string) ( $e['key'] ?? '' );
 			if ( '' === $key ) continue;
 			$exists = get_posts( [ 'post_type' => 'post', 'post_status' => 'any', 'numberposts' => 1, 'fields' => 'ids', 'meta_key' => '_verto_blog_key', 'meta_value' => $key, 'no_found_rows' => true ] );
-			if ( $exists ) continue;
+			if ( $exists ) {
+				// Nov 2026 (Alfie): revised article copy lands as an update to
+				// the existing post - date, category and thumbnail stay put.
+				wp_update_post( [
+					'ID'           => (int) $exists[0],
+					'post_title'   => (string) $e['title'],
+					'post_excerpt' => (string) ( $e['excerpt'] ?? '' ),
+					'post_content' => (string) ( $e['html'] ?? '' ),
+				] );
+				continue;
+			}
 			$post_id = wp_insert_post( [
 				'post_type'     => 'post',
 				'post_status'   => 'publish',

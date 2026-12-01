@@ -46,18 +46,24 @@ class Verto_Widget_Jobs_Board extends \Elementor\Widget_Base {
 	 *  website_product_area maps onto these chips (first keyword hit wins),
 	 *  so the filter rail can never sprawl to 50 options. */
 	const PRODUCT_CHIPS = [
+		// Dec 2026 (Alex): Vincere now carries a per-brand specialism dropdown
+		// (6 fixed options per brand) - chip labels mirror those options
+		// exactly; the keyword lists only catch legacy free-text tags.
 		'edison-lux' => [
-			'Combined Cycle & Gas' => [ 'combined', 'ccgt', 'gas' ],
-			'Renewables'           => [ 'renewab', 'solar', 'wind', 'battery', 'storage', 'transition' ],
-			'Biomass & EFW'        => [ 'biomass', 'efw', 'waste' ],
-			'Nuclear'              => [ 'nuclear' ],
-			'EPC'                  => [ 'epc', 'construction', 'commissioning' ],
-			'Power Generation'     => [ 'power', 'generation', 'genset', 'turbine', 'critical' ],
+			'Combined Cycle & Gas Generation'   => [ 'combined', 'ccgt', 'gas' ],
+			'Renewables & Energy Transition'    => [ 'renewab', 'solar', 'wind', 'battery', 'storage', 'transition' ],
+			'Biomass, EFW & Waste-to-Energy'    => [ 'biomass', 'efw', 'waste' ],
+			'Nuclear'                           => [ 'nuclear' ],
+			'EPC – Construction & Commissioning' => [ 'epc', 'construction', 'commissioning' ],
+			'Power Generation'                  => [ 'power', 'generation', 'genset', 'turbine', 'critical' ],
 		],
 		'modulr' => [
-			'Data Centres' => [ 'data cent', 'datacent', 'dc', 'facilities', 'colocation' ],
-			'Architecture' => [ 'architect', 'interior', 'design' ],
-			'MEP'          => [ 'mep', 'mechanical', 'electrical', 'plumb', 'building services', 'structural' ],
+			'Interior Design'                   => [ 'interior' ],
+			'Structural Engineering'            => [ 'structural' ],
+			'Data Centre Facilities Management & Operations' => [ 'facilities', 'operations', 'colocation' ],
+			'Data Centre Construction & Engineering' => [ 'data cent', 'datacent', 'dc ' ],
+			'Building Services & FM'            => [ 'mep', 'mechanical', 'electrical', 'plumb', 'building services' ],
+			'Architecture'                      => [ 'architect', 'design' ],
 		],
 		'vertek' => [
 			'Compressors'                     => [ 'compress' ],
@@ -82,12 +88,24 @@ class Verto_Widget_Jobs_Board extends \Elementor\Widget_Base {
 		return '';
 	}
 
-	/** Round 55: free-text product area -> its fixed chip (or ''). */
+	/** Round 55: free-text product area -> its fixed chip (or '').
+	 *  Dec 2026: the Vincere specialism dropdowns send the chip label
+	 *  verbatim, so an exact (dash/space/case-insensitive) match wins
+	 *  before any keyword guessing. */
 	private static function product_chip( string $text, string $brand ): string {
 		$map = self::PRODUCT_CHIPS[ $brand ] ?? [];
 		$t   = strtolower( $text );
 		if ( '' === trim( $t ) ) {
 			return '';
+		}
+		$norm = static function ( string $v ): string {
+			$v = str_replace( [ "\xE2\x80\x93", "\xE2\x80\x94" ], '-', strtolower( $v ) );
+			return trim( (string) preg_replace( '/\s+/', ' ', $v ) );
+		};
+		foreach ( $map as $label => $keys ) {
+			if ( $norm( $label ) === $norm( $text ) ) {
+				return $label;
+			}
 		}
 		foreach ( $map as $label => $keys ) {
 			foreach ( $keys as $k ) {
