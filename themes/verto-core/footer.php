@@ -109,7 +109,7 @@ $verto_is_brand_site = 'verto' !== $verto_brand;
 			</div>
 		</div>
 		<div class="verto-footer__legal">
-			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Verto Group. All rights reserved.</span>
+			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Verto People. All rights reserved.</span>
 			<span class="verto-footer__legal-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span>
 		</div>
 	</div>

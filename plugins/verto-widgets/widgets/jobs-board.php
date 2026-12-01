@@ -19,7 +19,7 @@ class Verto_Widget_Jobs_Board extends \Elementor\Widget_Base {
 	public function get_categories() { return [ 'verto' ]; }
 
 	private const BRANDS = [
-		'verto'      => [ 'label' => 'Verto Group', 'color' => 'var(--accent)', 'sector' => 'Life Sciences (group desk)' ],
+		'verto'      => [ 'label' => 'Verto People', 'color' => 'var(--accent)', 'sector' => 'Life Sciences (group desk)' ],
 		'edison-lux' => [ 'label' => 'Edison Lux', 'color' => '#3CC739', 'sector' => 'Power & Energy recruitment' ],
 		'vertek'     => [ 'label' => 'Vertek', 'color' => '#F82B60', 'sector' => 'Engineering, Sales & Manufacturing recruitment' ],
 		'modulr'     => [ 'label' => 'ModulR', 'color' => '#7FA8FC', 'sector' => 'Built Environment recruitment' ],

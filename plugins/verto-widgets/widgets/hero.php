@@ -16,7 +16,7 @@ class Verto_Widget_Hero extends \Elementor\Widget_Base {
 		$this->start_controls_section( 'copy', [ 'label' => 'Copy' ] );
 		$this->add_control( 'eyebrow', [
 			'label' => 'Eyebrow', 'type' => \Elementor\Controls_Manager::TEXT,
-			'default' => 'The Verto Group · Precision talent, specialist brands',
+			'default' => 'Verto People · Precision talent, specialist brands',
 		] );
 		$rep = new \Elementor\Repeater();
 		$rep->add_control( 'line', [ 'label' => 'Line', 'type' => \Elementor\Controls_Manager::TEXT ] );

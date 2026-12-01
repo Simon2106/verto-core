@@ -21,7 +21,7 @@ $verto_hub   = [
 	'edison-lux' => [ 'eyebrow' => 'Insights', 'l1' => 'Inside the', 'l2' => 'industry.', 'body' => 'Thoughts from the consultants working closest to your market.' ],
 ];
 $verto_head   = $verto_hub[ $verto_brand ] ?? $verto_hub['verto'];
-$verto_kicker = 'verto' === $verto_brand ? 'Verto Group' : ucwords( str_replace( '-', ' ', $verto_brand ) );
+$verto_kicker = 'verto' === $verto_brand ? 'Verto People' : ucwords( str_replace( '-', ' ', $verto_brand ) );
 get_header();
 ?>
 <main class="verto-container">

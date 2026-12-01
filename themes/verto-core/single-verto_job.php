@@ -59,7 +59,7 @@ $verto_apply_url  = (string) get_post_meta( $verto_job->ID, '_apply_url', true )
 
 /* ── Brand styling map (colour pairs chosen for the dark hero) ── */
 $verto_job_brands = [
-	'verto'      => [ 'label' => 'Verto Group', 'color' => '#d19f2f', 'fg' => '#1F2A44' ],
+	'verto'      => [ 'label' => 'Verto People', 'color' => '#d19f2f', 'fg' => '#1F2A44' ],
 	'edison-lux' => [ 'label' => 'Edison Lux', 'color' => '#2B8EE5', 'fg' => '#ffffff' ],
 	'vertek'     => [ 'label' => 'Vertek', 'color' => '#F82B60', 'fg' => '#ffffff' ],
 	'modulr'     => [ 'label' => 'ModulR', 'color' => '#7FA8FC', 'fg' => '#000A3B' ], // royal is too dark on ink – lifted per the board rows

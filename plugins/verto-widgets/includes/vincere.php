@@ -64,10 +64,13 @@ class Verto_Vincere {
 	// engineer test" / "Sales Manager", created for vertek and modulr in
 	// that order). Legacy options 11423/11424/11602 predate the brand
 	// tagging and intentionally stay unmapped (brand 'verto').
+	// Dec 2026: the tenant's definition endpoint is not exposed, so these
+	// labels are pinned from the client's own confirmation (Alex, 1 Dec):
+	// the 11873/11874 labels were originally the wrong way round.
 	const SECTOR_OPTION_LABELS = [
 		'11840' => 'edison lux',
-		'11873' => 'vertek',
-		'11874' => 'modulr',
+		'11873' => 'modulr',
+		'11874' => 'vertek',
 	];
 	const TR_OAUTH_STATE = 'verto_vincere_oauth_state';
 	// v2: verto_job became public with the /jobs/ rewrite slug (job detail

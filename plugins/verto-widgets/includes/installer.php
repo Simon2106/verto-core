@@ -567,7 +567,7 @@ class Verto_Installer {
 	// Principal Consultant | Power & Energy).
 	// 0.22.22 (Alex): Simon/Gary/Charlotte into the team tranche, Megan and
 	// Louis retired, ops ordered after the consultants.
-	const TEAM_STRUCTURE = 'structure-0.22.42';
+	const TEAM_STRUCTURE = 'structure-0.22.97';
 
 	/**
 	 * The client's definitive team structure (Alex Hatfield, Aug 2026).
@@ -634,8 +634,8 @@ class Verto_Installer {
 			'Forough Rezaei'    => [ 'linkedin' => 'https://www.linkedin.com/in/forough-rezaei7898/', 'brands' => [ 'modulr' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'modulr-forough-rezaei-sq.jpg' ],
 			'Jake Massingham'   => [ 'linkedin' => 'https://www.linkedin.com/in/jake-hoare-572a55355/', 'brands' => [ 'modulr' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'modulr-jake-massingham-sq.jpg' ],
 			/* ── The team – Edison Lux ──
-			   Nov 2026 (Alex): Simon moves out of the Management tranche. ── */
-			'Simon Cottenham'    => [ 'linkedin' => 'https://www.linkedin.com/in/scottenham/', 'brands' => [ 'edison-lux' ], 'tier2' => 'vp', 'tier' => 'team', 'role' => 'VP of Sales', 'photo' => 'edison-simon-cottenham-sq.jpg' ],
+			   Dec 2026 (Alex): Simon Cottenham removed – left the business
+			   (was VP of Sales; also drops off the group roster via retired). ── */
 			'Milly Compton'      => [ 'linkedin' => 'https://www.linkedin.com/in/milly-compton-bb00a2228/', 'brands' => [ 'edison-lux' ], 'tier2' => 'principal', 'tier' => 'team', 'role' => 'Principal Recruitment Consultant', 'photo' => 'edison-milly-compton-sq.jpg' ],
 			'Joe Williams'       => [ 'linkedin' => 'https://www.linkedin.com/in/joe-williams-300431189/', 'brands' => [ 'edison-lux' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'edison-joe-williams-sq.jpg' ],
 			'Noah Ward'          => [ 'linkedin' => 'https://www.linkedin.com/in/noah-ward-certrp-548781210/', 'brands' => [ 'edison-lux' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'edison-noah-ward-sq.jpg' ],
@@ -680,7 +680,7 @@ class Verto_Installer {
 		];
 		// Previously seeded people who are NOT in the client's official
 		// structure – unpublished on migration (kept as drafts, not deleted).
-		$retired = [ 'Abi Ward', 'Cj Edwards', 'CJ Edwards', 'Chris J Simmons', 'Chris J. Simmons', 'Megan Grant', 'Louis Fuller', 'Lethu Zwane', 'Alice Fryer', 'Jake Price' ];
+		$retired = [ 'Abi Ward', 'Cj Edwards', 'CJ Edwards', 'Chris J Simmons', 'Chris J. Simmons', 'Megan Grant', 'Louis Fuller', 'Lethu Zwane', 'Alice Fryer', 'Jake Price', 'Simon Cottenham' ];
 
 		$existing = [];
 		foreach ( get_posts( [ 'post_type' => 'verto_team', 'numberposts' => -1, 'post_status' => 'any' ] ) as $p ) {
@@ -957,7 +957,7 @@ class Verto_Installer {
 
 	/** Standing-vacancies schema version – bump to re-assert the matrix on Rebuild. */
 	// 0.22.14: Miami → New York (client relocated the planned US ModulR office).
-	const JOBS_STRUCTURE = 'jobs-0.22.14';
+	const JOBS_STRUCTURE = 'jobs-0.22.99';
 
 	/** Shared "what you get" list – senior desks (perks language mirrors What We Offer). */
 	private static function job_offer_senior(): string {
@@ -1001,7 +1001,7 @@ class Verto_Installer {
 				'brand'    => 'edison-lux',
 				'location' => 'Austin, TX',
 				'level'    => 'Senior',
-				'package'  => '$60–80k base + 40% commission + share scheme',
+				'package'  => 'Competitive base + 40% commission + share scheme',
 				'content'  =>
 					'<p>Edison Lux is Verto\'s US energy brand: power generation, transmission &amp; distribution, renewables and the EPCs building all of it. The market is short of good people and long on projects – and this desk comes with live clients, a warm network and a brand that\'s already known in the sector.</p>'
 					. '<p>We\'re looking for an experienced recruiter to own a market of their own: build it, bill it, and eventually hire underneath it. You\'ll run the full 360 from our Austin office at 5900 Balcones Drive – US headquarters, same playbook and incentives as the UK.</p>'
@@ -1014,7 +1014,7 @@ class Verto_Installer {
 				'brand'    => 'edison-lux',
 				'location' => 'Austin, TX',
 				'level'    => 'Entry-level',
-				'package'  => '$50–60k base + uncapped commission + share scheme',
+				'package'  => 'Competitive base + uncapped commission + share scheme',
 				'content'  =>
 					'<p>A seat on the Edison Lux desk in Austin for a recruiter with at least 12 months\' recruitment experience who wants a bigger market and a faster ladder. US power and energy is one of the busiest staffing markets in the country – you\'ll learn it from consultants who already bill in it.</p>'
 					. '<p>You\'ll start with structured training, live roles and a clear published path from consultant to senior. The commission is uncapped from day one, and every target hit counts towards the incentive trips.</p>'
@@ -1028,7 +1028,7 @@ class Verto_Installer {
 				'brand'    => 'vertek',
 				'location' => 'Solent, UK',
 				'level'    => 'Senior',
-				'package'  => '£35–45k base + 40% commission + share scheme',
+				'package'  => 'Competitive base + 40% commission + share scheme',
 				'content'  =>
 					'<p>Vertek is the group\'s engineering brand: technical sales, service and engineering across fluid power, HVAC, industrial automation, CNC &amp; metalworking and advanced manufacturing – US and Europe. It\'s Verto\'s largest team, and it\'s still short of senior hands.</p>'
 					. '<p>This is a senior 360 seat at the Arena Business Centre on the Solent – where Verto started – with the freedom to own a vertical outright: your clients, your market map, your name on it. Prove the desk and the next step is building a team under it.</p>'
@@ -1041,7 +1041,7 @@ class Verto_Installer {
 				'brand'    => 'vertek',
 				'location' => 'Solent, UK',
 				'level'    => 'Entry-level',
-				'package'  => '£25–28k base + uncapped commission',
+				'package'  => 'Competitive base + uncapped commission',
 				'content'  =>
 					'<p>Join the Vertek desk at Verto\'s Solent home with at least 12 months\' recruitment experience behind you. Engineering and technical sales recruitment rewards people who learn their market properly – and our structured L&amp;D is built to get you there fast, sat beside consultants who already own their verticals.</p>'
 					. '<p>You\'ll take on live engineering roles from week one with a clear, published route to senior consultant. Nothing here is capped: not the commission, not the ladder, not the trips.</p>'
@@ -1055,7 +1055,7 @@ class Verto_Installer {
 				'brand'    => 'vertek',
 				'location' => 'Austin, TX',
 				'level'    => 'Senior',
-				'package'  => '$55–70k base + 40% commission + share scheme',
+				'package'  => 'Competitive base + 40% commission + share scheme',
 				'content'  =>
 					'<p>Vertek\'s US desk runs HVAC, fluid power, compressors and industrial automation out of Austin – markets where the skills shortage is real and clients pay for people who actually know the difference between a chiller and a cooling tower.</p>'
 					. '<p>We want an experienced 360 recruiter to own one of those verticals from our US headquarters at 5900 Balcones Drive. The UK team\'s client base crosses the Atlantic with you; the market you build in the US is yours.</p>'
@@ -1068,7 +1068,7 @@ class Verto_Installer {
 				'brand'    => 'vertek',
 				'location' => 'Austin, TX',
 				'level'    => 'Entry-level',
-				'package'  => '$50–60k base + uncapped commission + share scheme',
+				'package'  => 'Competitive base + uncapped commission + share scheme',
 				'content'  =>
 					'<p>Twelve months into recruitment and ready for a proper market? Vertek\'s Austin desk covers HVAC, fluid power and industrial automation across the US – deep, technical, and nowhere near saturated. You\'ll learn it with structured training and a manager whose desk you can copy.</p>'
 					. '<p>Clear ladder, uncapped commission, and the same incentives as every other Verto desk: hit target and you\'re on the plane with everyone else.</p>'
@@ -1076,60 +1076,8 @@ class Verto_Installer {
 					. '<h3>What you\'ll need</h3>'
 					. '<p>At least 12 months\' recruitment experience, resilience on the phone, and US work authorisation.</p>',
 			],
-			/* ── ModulR – New York, NY (office opening soon; was Miami until Oct 2026) ── */
-			'modulr-miami-senior' => [
-				'title'    => 'Senior Recruitment Consultant – Data Centres & Architecture',
-				'brand'    => 'modulr',
-				'location' => 'New York, NY',
-				'level'    => 'Senior',
-				'package'  => '$60–80k base + 40% commission + share scheme',
-				'content'  =>
-					'<p>ModulR connects the best talent in data centres and architecture with the companies building the future, across the USA and Europe. The US side of that is about to get its own home: our New York office opens soon, and this is one of its founding desks.</p>'
-					. '<p>We\'re after a senior recruiter to own a US data-centre or architecture market outright – build the client base, set the standard, and shape the office culture from seat one. Until the doors open you\'ll onboard with the existing ModulR team.</p>'
-					. '<h3>What you\'ll get</h3>' . $senior
-					. '<h3>What you\'ll need</h3>'
-					. '<p>Proven 360 billing – built environment, construction, M&amp;E or data-centre recruitment ideal. Founder mentality essential; US work authorisation required.</p>',
-			],
-			'modulr-miami-junior' => [
-				'title'    => 'Recruitment Consultant – Data Centres & Architecture',
-				'brand'    => 'modulr',
-				'location' => 'New York, NY',
-				'level'    => 'Entry-level',
-				'package'  => '$50–60k base + uncapped commission + share scheme',
-				'content'  =>
-					'<p>Get into the data-centre boom on the ground floor – literally. ModulR\'s New York office opens soon, and we\'re hiring a recruiter with at least 12 months\' experience to grow with it. Hyperscale build-outs, architecture practices, MEP engineering: the clients are hiring faster than the market can supply.</p>'
-					. '<p>You\'ll get structured L&amp;D, a published ladder to senior, and a manager who has already built the desk you\'re learning. Early hires onboard with the existing ModulR team until the office opens.</p>'
-					. '<h3>What you\'ll get</h3>' . $junior
-					. '<h3>What you\'ll need</h3>'
-					. '<p>A minimum of 12 months\' recruitment experience, comfort with a market that moves quickly, and US work authorisation.</p>',
-			],
-			/* ── Verto (Life Sciences, group desk) – Solent, UK ── */
-			'verto-solent-senior' => [
-				'title'    => 'Senior Recruitment Consultant – Life Sciences',
-				'brand'    => 'verto',
-				'location' => 'Solent, UK',
-				'level'    => 'Senior',
-				'package'  => '£35–45k base + 40% commission + share scheme',
-				'content'  =>
-					'<p>Verto\'s Life Sciences desk sits with the group in the Solent office – pharma, biotech, medical devices and the quality and regulatory people who keep them compliant. It\'s a market with long relationships and fees to match, and we want a senior recruiter to own more of it.</p>'
-					. '<p>Full 360, your own vertical, and the group\'s resources behind you: the database, the marketing engine, and a leadership team that still bills. When the desk outgrows you, you hire into it.</p>'
-					. '<h3>What you\'ll get</h3>' . $senior
-					. '<h3>What you\'ll need</h3>'
-					. '<p>A consistent billing record in a 360 seat – life sciences, scientific or regulated-market recruitment preferred, strong desk-builders from any sector considered.</p>',
-			],
-			'verto-solent-junior' => [
-				'title'    => 'Recruitment Consultant – Life Sciences',
-				'brand'    => 'verto',
-				'location' => 'Solent, UK',
-				'level'    => 'Entry-level',
-				'package'  => '£25–28k base + uncapped commission',
-				'content'  =>
-					'<p>Bring 12 months\' recruitment experience to a market worth learning properly. The Life Sciences desk works with pharma, biotech and medical-device companies across the UK and Europe – clients who value recruiters who do their homework, which is exactly what our L&amp;D programme teaches.</p>'
-					. '<p>You\'ll sit with the group team in the Solent office, work live roles from the start, and follow a published ladder with no mystery promotions. Commission is uncapped; so is how far you take it.</p>'
-					. '<h3>What you\'ll get</h3>' . $junior
-					. '<h3>What you\'ll need</h3>'
-					. '<p>At least 12 months\' recruitment experience in any sector, attention to detail, and the patience to build relationships that outlast a single fee.</p>',
-			],
+			// Dec 2026 (Alex): ModulR rows removed (Miami plans dropped); the
+			// two Verto Group desk rows removed too. Dropped keys auto-draft.
 		];
 	}
 
@@ -1663,7 +1611,7 @@ class Verto_Installer {
 		$about = [
 			self::section( [
 				self::widget( 'verto-section-intro', [
-					'eyebrow' => 'About the Verto Group',
+					'eyebrow' => 'About Verto People',
 					// Round 9, item 7: page title steps down a size so the
 					// collage fits the first view.
 					'size'    => 'verto-display-2',
@@ -2038,7 +1986,7 @@ class Verto_Installer {
 	private static function create_brand_pages(): void {
 		$parent = self::upsert_page( 'brands', 'Brands', [
 			self::section( [ self::widget( 'verto-section-intro', [
-				'eyebrow' => 'The Verto Group brands',
+				'eyebrow' => 'The Verto People brands',
 				'lines'   => [ [ 'line' => 'Three specialist brands,', '_id' => self::eid() ], [ 'line' => 'one group.', '_id' => self::eid() ] ],
 				'body'    => 'Edison Lux, ModulR and Vertek each get their own standalone site. Until those launch, these pages hold their place.',
 			] ) ], 'verto-container-pad' ),
@@ -2051,10 +1999,10 @@ class Verto_Installer {
 		foreach ( $brands as $slug => [ $title, $body ] ) {
 			self::upsert_page( $slug, $title, [
 				self::section( [ self::widget( 'verto-section-intro', [
-					'eyebrow'   => 'A Verto Group brand',
+					'eyebrow'   => 'A Verto People brand',
 					'lines'     => [ [ 'line' => $title, '_id' => self::eid() ] ],
 					'body'      => $body,
-					'link_text' => 'Back to Verto Group',
+					'link_text' => 'Back to Verto People',
 					'link'      => [ 'url' => home_url( '/' ) ],
 				] ) ], 'verto-container-pad' ),
 			], $parent );
