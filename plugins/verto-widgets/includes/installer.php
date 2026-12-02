@@ -567,7 +567,7 @@ class Verto_Installer {
 	// Principal Consultant | Power & Energy).
 	// 0.22.22 (Alex): Simon/Gary/Charlotte into the team tranche, Megan and
 	// Louis retired, ops ordered after the consultants.
-	const TEAM_STRUCTURE = 'structure-0.22.97';
+	const TEAM_STRUCTURE = 'structure-0.22.104';
 
 	/**
 	 * The client's definitive team structure (Alex Hatfield, Aug 2026).
@@ -606,6 +606,10 @@ class Verto_Installer {
 			// Nov 2026 (Alex, "changes 3"): new starters – no photos yet
 			// (initials tiles until they arrive); roles TBC with Alex.
 			'Lucy Claydon'     => [ 'linkedin' => 'https://www.linkedin.com/in/lucyyclayydon/', 'brands' => [ 'verto' ], 'tier2' => 'ops', 'tier' => 'ops', 'role' => 'Marketing Executive', 'photo' => 'verto-lucy-claydon-sq.jpg' ],
+			// Dec 2026 (Alex): Jake P and Alice F re-join the Verto ops roster
+			// (new branded photos supplied with the request).
+			'Jake Price'       => [ 'brands' => [ 'verto' ], 'tier2' => 'ops', 'tier' => 'ops', 'role' => 'Finance & Administration Lead', 'photo' => 'verto-jake-price-sq.jpg' ],
+			'Alice Fryer'      => [ 'brands' => [ 'verto' ], 'tier2' => 'ops', 'tier' => 'ops', 'role' => 'Talent Acquisition & Operations Lead', 'photo' => 'verto-alice-fryer-sq.jpg' ],
 			/* ── The team – Vertek ──
 			   Nov 2026 (Alex): Gary moves out of the Management tranche. ── */
 			'Gary Hunt'        => [ 'linkedin' => 'https://www.linkedin.com/in/gary-hunt-vertopeople/', 'brands' => [ 'vertek' ], 'tier2' => 'vp', 'tier' => 'team', 'role' => 'VP of Sales', 'photo' => 'vertek-gary-hunt-sq.jpg' ],
@@ -613,7 +617,8 @@ class Verto_Installer {
 			"Harley O'Connell" => [ 'linkedin' => 'https://www.linkedin.com/in/harley-o%E2%80%99connell-51a054290/', 'brands' => [ 'vertek' ], 'tier2' => 'senior', 'tier' => 'team', 'role' => 'Senior Recruitment Consultant', 'photo' => 'vertek-harley-oconnell-sq.jpg' ],
 			'Sam Parnell'      => [ 'linkedin' => 'https://www.linkedin.com/in/sam-parnell-636885aa/', 'brands' => [ 'vertek' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'vertek-sam-parnell-sq.jpg' ],
 			'Frank Warner'     => [ 'linkedin' => 'https://www.linkedin.com/in/frank-warner-1422272b0/', 'brands' => [ 'vertek' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'vertek-frank-warner-sq.jpg' ],
-			'Harvey Earl'      => [ 'linkedin' => 'https://www.linkedin.com/in/harvey-earl-890589211/', 'brands' => [ 'vertek' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'vertek-harvey-earl-sq.jpg' ],
+			// Dec 2026 (Alex): Harvey promoted to Team Leader.
+			'Harvey Earl'      => [ 'linkedin' => 'https://www.linkedin.com/in/harvey-earl-890589211/', 'brands' => [ 'vertek' ], 'tier2' => 'tl', 'tier' => 'management', 'role' => 'Team Leader', 'photo' => 'vertek-harvey-earl-sq.jpg' ],
 			'Lewis Mason'      => [ 'linkedin' => 'https://www.linkedin.com/in/lewis-mason-mep-recruiter/', 'email' => 'lewis@vertopeople.com', 'brands' => [ 'vertek' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'vertek-lewis-mason-sq.jpg' ],
 			'Alex Wright'      => [ 'linkedin' => 'https://www.linkedin.com/in/alex-wright-546823245/', 'brands' => [ 'vertek' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'vertek-alex-wright-sq.jpg' ],
 			'Lewis Sullivan'   => [ 'linkedin' => 'https://www.linkedin.com/in/lewis-sullivan-1a7096321/', 'email' => 'lewiss@vertopeople.com', 'brands' => [ 'vertek' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'vertek-lewis-sullivan-sq.jpg' ],
@@ -636,7 +641,8 @@ class Verto_Installer {
 			/* ── The team – Edison Lux ──
 			   Dec 2026 (Alex): Simon Cottenham removed – left the business
 			   (was VP of Sales; also drops off the group roster via retired). ── */
-			'Milly Compton'      => [ 'linkedin' => 'https://www.linkedin.com/in/milly-compton-bb00a2228/', 'brands' => [ 'edison-lux' ], 'tier2' => 'principal', 'tier' => 'team', 'role' => 'Principal Recruitment Consultant', 'photo' => 'edison-milly-compton-sq.jpg' ],
+			// Dec 2026 (Alex): Milly promoted to Team Leader.
+			'Milly Compton'      => [ 'linkedin' => 'https://www.linkedin.com/in/milly-compton-bb00a2228/', 'brands' => [ 'edison-lux' ], 'tier2' => 'tl', 'tier' => 'management', 'role' => 'Team Leader', 'photo' => 'edison-milly-compton-sq.jpg' ],
 			'Joe Williams'       => [ 'linkedin' => 'https://www.linkedin.com/in/joe-williams-300431189/', 'brands' => [ 'edison-lux' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'edison-joe-williams-sq.jpg' ],
 			'Noah Ward'          => [ 'linkedin' => 'https://www.linkedin.com/in/noah-ward-certrp-548781210/', 'brands' => [ 'edison-lux' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'edison-noah-ward-sq.jpg' ],
 			'Lewis Dominy'       => [ 'linkedin' => 'https://www.linkedin.com/in/lewis-dominy-66280b21a/', 'email' => 'lewisd@vertopeople.com', 'brands' => [ 'edison-lux' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'edison-lewis-dominy-sq.jpg' ],
@@ -680,7 +686,7 @@ class Verto_Installer {
 		];
 		// Previously seeded people who are NOT in the client's official
 		// structure – unpublished on migration (kept as drafts, not deleted).
-		$retired = [ 'Abi Ward', 'Cj Edwards', 'CJ Edwards', 'Chris J Simmons', 'Chris J. Simmons', 'Megan Grant', 'Louis Fuller', 'Lethu Zwane', 'Alice Fryer', 'Jake Price', 'Simon Cottenham' ];
+		$retired = [ 'Abi Ward', 'Cj Edwards', 'CJ Edwards', 'Chris J Simmons', 'Chris J. Simmons', 'Megan Grant', 'Louis Fuller', 'Lethu Zwane', 'Simon Cottenham' ];
 
 		$existing = [];
 		foreach ( get_posts( [ 'post_type' => 'verto_team', 'numberposts' => -1, 'post_status' => 'any' ] ) as $p ) {
@@ -755,7 +761,7 @@ class Verto_Installer {
 
 	/** Team-photo batch version – bump when the client sends new treated
 	 *  headshots so existing installs swap them in on their next Rebuild. */
-	const TEAM_PHOTOS = 'photos-0.22.88'; // round 64: Saman's new photo
+	const TEAM_PHOTOS = 'photos-0.22.104'; // Dec 2026: Jake P + Alice F branded squares
 	// Round 42 (Nov 2026): the client's approved Insights articles, shipped as
 	// assets/blogs/{brand}.json (parsed from their Drive PDF + thumbnail
 	// drops). Bump when a new batch lands; entries are keyed so re-runs
@@ -957,7 +963,7 @@ class Verto_Installer {
 
 	/** Standing-vacancies schema version – bump to re-assert the matrix on Rebuild. */
 	// 0.22.14: Miami → New York (client relocated the planned US ModulR office).
-	const JOBS_STRUCTURE = 'jobs-0.22.101';
+	const JOBS_STRUCTURE = 'jobs-0.22.104';
 
 	/** Shared "what you get" list – senior desks (perks language mirrors What We Offer). */
 	private static function job_offer_senior(): string {
@@ -995,89 +1001,164 @@ class Verto_Installer {
 		$senior = self::job_offer_senior();
 		$junior = self::job_offer_junior();
 		return [
-			/* ── Edison Lux – Austin, TX ── */
-			'edison-austin-senior' => [
-				'title'    => 'Senior Recruitment Consultant – US Power & Energy',
+			/* ── Dec 2026 (Martin): the live internal jobs list replaces the
+			   standing matrix - New York, Austin and Solent as supplied. ── */
+			'ny-modulr-architecture' => [
+				'title'    => 'Recruitment Consultant – Architecture',
+				'brand'    => 'modulr',
+				'location' => 'New York, NY',
+				'level'    => 'Consultant',
+				'package'  => '',
+				'content'  =>
+					'<p>ModulR\'s New York practice is hiring a recruitment consultant to run the architecture market – registered architects, project architects and design leadership across celebrated studios and multidisciplinary practices.</p><p>You\'ll build the desk with the full weight of the ModulR brand, network and marketing engine behind you.</p>'
+					. '<h3>What you\'ll get</h3>' . $junior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>Recruitment experience and genuine interest in architecture and the built environment. US work authorisation required.</p>',
+			],
+			'ny-modulr-dc-senior' => [
+				'title'    => 'Senior Recruitment Consultant – Data Centres',
+				'brand'    => 'modulr',
+				'location' => 'New York, NY',
+				'level'    => 'Senior',
+				'package'  => '',
+				'content'  =>
+					'<p>A senior seat on ModulR\'s US data-centre desk in New York. Hyperscalers, colocation operators, developers and the contractors building for them – a market hiring faster than it can be supplied.</p><p>Own a vertical outright: your clients, your market map, your name on it.</p>'
+					. '<h3>What you\'ll get</h3>' . $senior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>Proven 360 billing – data-centre, construction or M&amp;E recruitment ideal. US work authorisation required.</p>',
+			],
+			'ny-edison-rc' => [
+				'title'    => 'Recruitment Consultant – US Energy',
+				'brand'    => 'edison-lux',
+				'location' => 'New York, NY',
+				'level'    => 'Junior to Senior',
+				'package'  => '',
+				'content'  =>
+					'<p>Edison Lux is hiring in New York at every level from junior to senior. US power and energy is one of the busiest staffing markets in the country – you\'ll work live roles from week one alongside consultants who already bill in it.</p>'
+					. '<h3>What you\'ll get</h3>' . $junior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>At least 12 months\' recruitment experience for junior seats; a billing track record for senior ones. US work authorisation required.</p>',
+			],
+			'ny-vertek-rc' => [
+				'title'    => 'Recruitment Consultant – Technical Sales &amp; Engineering',
+				'brand'    => 'vertek',
+				'location' => 'New York, NY',
+				'level'    => 'Junior to Senior',
+				'package'  => '',
+				'content'  =>
+					'<p>Vertek is opening seats in New York from junior through senior. Technical sales, service and engineering across flow control, HVAC, industrial automation and advanced manufacturing – deep, technical markets with room to own a product area of your own.</p>'
+					. '<h3>What you\'ll get</h3>' . $junior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>Recruitment experience at any level; engineering or industrial markets help, drive matters more. US work authorisation required.</p>',
+			],
+			'ny-management' => [
+				'title'    => 'Management Opportunities – All Brands',
+				'brand'    => 'verto',
+				'location' => 'New York, NY',
+				'level'    => 'Manager',
+				'package'  => '',
+				'content'  =>
+					'<p>As the New York office grows, we\'re hiring managers across Edison Lux, ModulR and Vertek – people who can bill, build and lead a team in a new market.</p><p>Founding leadership seats with equity opportunities and the group\'s playbook behind you.</p>'
+					. '<h3>What you\'ll get</h3>' . $senior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>A strong billing history plus experience leading or mentoring recruiters. US work authorisation required.</p>',
+			],
+			'atx-vertek-defense' => [
+				'title'    => 'Recruitment Consultant – Defense',
+				'brand'    => 'vertek',
+				'location' => 'Austin, TX',
+				'level'    => 'Consultant',
+				'package'  => '',
+				'content'  =>
+					'<p>Vertek\'s Austin desk is hiring a consultant for the defense market – defence, aerospace, space, semiconductor and robotics, with ITAR and clearance handled as standard.</p>'
+					. '<h3>What you\'ll get</h3>' . $junior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>Recruitment experience and the appetite for a technical, high-trust market. US work authorisation required.</p>',
+			],
+			'atx-vertek-filtration' => [
+				'title'    => 'Recruitment Consultant – Filtration &amp; Pumps',
+				'brand'    => 'vertek',
+				'location' => 'Austin, TX',
+				'level'    => 'Consultant',
+				'package'  => '',
+				'content'  =>
+					'<p>A seat on Vertek\'s flow control desk in Austin, focused on the filtration and pumps market – pumps, valves, process instrumentation, actuators, seals and filtration across the US.</p>'
+					. '<h3>What you\'ll get</h3>' . $junior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>Recruitment experience; flow control or industrial product knowledge a bonus. US work authorisation required.</p>',
+			],
+			'atx-edison-powergen' => [
+				'title'    => 'Recruitment Consultant – Power Generation',
 				'brand'    => 'edison-lux',
 				'location' => 'Austin, TX',
-				'level'    => 'Senior',
+				'level'    => 'Consultant',
 				'package'  => '',
 				'content'  =>
-					'<p>Edison Lux is Verto\'s US energy brand: power generation, transmission &amp; distribution, renewables and the EPCs building all of it. The market is short of good people and long on projects – and this desk comes with live clients, a warm network and a brand that\'s already known in the sector.</p>'
-					. '<p>We\'re looking for an experienced recruiter to own a market of their own: build it, bill it, and eventually hire underneath it. You\'ll run the full 360 from our Austin office at 5900 Balcones Drive – US headquarters, same playbook and incentives as the UK.</p>'
+					'<p>Edison Lux is hiring a consultant in Austin for the power generation market – generator OEMs, gensets, turbines and the operators and EPCs who keep the lights on.</p>'
+					. '<h3>What you\'ll get</h3>' . $junior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>At least 12 months\' recruitment experience; energy markets help but aren\'t required. US work authorisation required.</p>',
+			],
+			'atx-modulr-dc' => [
+				'title'    => 'Recruitment Consultant – Data Centres',
+				'brand'    => 'modulr',
+				'location' => 'Austin, TX',
+				'level'    => 'Consultant',
+				'package'  => '',
+				'content'  =>
+					'<p>ModulR is hiring a data-centre recruitment consultant in Austin – construction, engineering and operations roles with hyperscalers, colocation operators and the contractors building for them.</p>'
+					. '<h3>What you\'ll get</h3>' . $junior
+					. '<h3>What you\'ll need</h3>'
+					. '<p>Recruitment experience and comfort with a market that moves quickly. US work authorisation required.</p>',
+			],
+			'sol-vertek-tl' => [
+				'title'    => 'Team Leader – Engineering',
+				'brand'    => 'vertek',
+				'location' => 'Solent, UK',
+				'level'    => 'Team Leader',
+				'package'  => '',
+				'content'  =>
+					'<p>Vertek is hiring a Team Leader across engineering at the Solent office – where Verto started. Lead a desk of product-specialist consultants while running your own market.</p>'
 					. '<h3>What you\'ll get</h3>' . $senior
 					. '<h3>What you\'ll need</h3>'
-					. '<p>A track record of billing in a 360 recruitment seat – energy or industrial markets help, but drive matters more than sector history. US work authorisation required.</p>',
+					. '<p>A solid 360 billing history and experience leading or mentoring recruiters.</p>',
 			],
-			'edison-austin-junior' => [
-				'title'    => 'Recruitment Consultant – US Power & Energy',
+			'sol-edison-tl' => [
+				'title'    => 'Team Leader – Energy',
 				'brand'    => 'edison-lux',
-				'location' => 'Austin, TX',
-				'level'    => 'Entry-level',
-				'package'  => '',
-				'content'  =>
-					'<p>A seat on the Edison Lux desk in Austin for a recruiter with at least 12 months\' recruitment experience who wants a bigger market and a faster ladder. US power and energy is one of the busiest staffing markets in the country – you\'ll learn it from consultants who already bill in it.</p>'
-					. '<p>You\'ll start with structured training, live roles and a clear published path from consultant to senior. The commission is uncapped from day one, and every target hit counts towards the incentive trips.</p>'
-					. '<h3>What you\'ll get</h3>' . $junior
-					. '<h3>What you\'ll need</h3>'
-					. '<p>A minimum of 12 months\' recruitment experience (any sector), the appetite to run a desk of your own, and US work authorisation.</p>',
-			],
-			/* ── Vertek – Solent, UK ── */
-			'vertek-solent-senior' => [
-				'title'    => 'Senior Recruitment Consultant – Technical Sales & Engineering',
-				'brand'    => 'vertek',
 				'location' => 'Solent, UK',
-				'level'    => 'Senior',
+				'level'    => 'Team Leader',
 				'package'  => '',
 				'content'  =>
-					'<p>Vertek is the group\'s engineering brand: technical sales, service and engineering across fluid power, HVAC, industrial automation, CNC &amp; metalworking and advanced manufacturing – US and Europe. It\'s Verto\'s largest team, and it\'s still short of senior hands.</p>'
-					. '<p>This is a senior 360 seat at the Arena Business Centre on the Solent – where Verto started – with the freedom to own a vertical outright: your clients, your market map, your name on it. Prove the desk and the next step is building a team under it.</p>'
+					'<p>Edison Lux is hiring a Team Leader at the Solent office to grow the UK side of the energy desk – billing, building and setting the standard for the consultants around you.</p>'
 					. '<h3>What you\'ll get</h3>' . $senior
 					. '<h3>What you\'ll need</h3>'
-					. '<p>Solid 360 billing history – engineering, industrial or technical sales recruitment ideally, but we care more about how you build relationships than which sector you built them in.</p>',
+					. '<p>A strong billing record in a 360 seat plus leadership experience or clear readiness for it.</p>',
 			],
-			'vertek-solent-junior' => [
-				'title'    => 'Recruitment Consultant – Engineering',
-				'brand'    => 'vertek',
+			'sol-edison-contract' => [
+				'title'    => 'Contract Recruitment Consultant – Energy',
+				'brand'    => 'edison-lux',
 				'location' => 'Solent, UK',
-				'level'    => 'Entry-level',
+				'level'    => 'Consultant',
 				'package'  => '',
 				'content'  =>
-					'<p>Join the Vertek desk at Verto\'s Solent home with at least 12 months\' recruitment experience behind you. Engineering and technical sales recruitment rewards people who learn their market properly – and our structured L&amp;D is built to get you there fast, sat beside consultants who already own their verticals.</p>'
-					. '<p>You\'ll take on live engineering roles from week one with a clear, published route to senior consultant. Nothing here is capped: not the commission, not the ladder, not the trips.</p>'
+					'<p>A contract-focused seat on the Edison Lux desk at the Solent office – interim and project staffing across US and European energy, where speed and compliance win the work.</p>'
 					. '<h3>What you\'ll get</h3>' . $junior
 					. '<h3>What you\'ll need</h3>'
-					. '<p>A minimum of 12 months\' recruitment experience in any sector, genuine curiosity about how things get built, and the work rate to match the desk next to you.</p>',
+					. '<p>Recruitment experience; contract or interim desk experience a real advantage.</p>',
 			],
-			/* ── Vertek – Austin, TX ── */
-			'vertek-austin-senior' => [
-				'title'    => 'Senior Recruitment Consultant – HVAC & Industrial',
-				'brand'    => 'vertek',
-				'location' => 'Austin, TX',
-				'level'    => 'Senior',
+			'sol-modulr-usdc' => [
+				'title'    => 'US Data Centre Recruitment Consultant',
+				'brand'    => 'modulr',
+				'location' => 'Solent, UK',
+				'level'    => 'Consultant',
 				'package'  => '',
 				'content'  =>
-					'<p>Vertek\'s US desk runs HVAC, fluid power, compressors and industrial automation out of Austin – markets where the skills shortage is real and clients pay for people who actually know the difference between a chiller and a cooling tower.</p>'
-					. '<p>We want an experienced 360 recruiter to own one of those verticals from our US headquarters at 5900 Balcones Drive. The UK team\'s client base crosses the Atlantic with you; the market you build in the US is yours.</p>'
-					. '<h3>What you\'ll get</h3>' . $senior
-					. '<h3>What you\'ll need</h3>'
-					. '<p>A billing track record in a full-desk recruitment seat; industrial, HVAC or technical markets a bonus. US work authorisation required.</p>',
-			],
-			'vertek-austin-junior' => [
-				'title'    => 'Recruitment Consultant – HVAC & Industrial',
-				'brand'    => 'vertek',
-				'location' => 'Austin, TX',
-				'level'    => 'Entry-level',
-				'package'  => '',
-				'content'  =>
-					'<p>Twelve months into recruitment and ready for a proper market? Vertek\'s Austin desk covers HVAC, fluid power and industrial automation across the US – deep, technical, and nowhere near saturated. You\'ll learn it with structured training and a manager whose desk you can copy.</p>'
-					. '<p>Clear ladder, uncapped commission, and the same incentives as every other Verto desk: hit target and you\'re on the plane with everyone else.</p>'
+					'<p>Work the US data-centre market from the Solent office – ModulR\'s busiest vertical, recruited UK-hours-friendly with the US team picking up your baton each afternoon.</p>'
 					. '<h3>What you\'ll get</h3>' . $junior
 					. '<h3>What you\'ll need</h3>'
-					. '<p>At least 12 months\' recruitment experience, resilience on the phone, and US work authorisation.</p>',
+					. '<p>Recruitment experience and the discipline for a structured, US-facing desk.</p>',
 			],
-			// Dec 2026 (Alex): ModulR rows removed (Miami plans dropped); the
-			// two Verto Group desk rows removed too. Dropped keys auto-draft.
 		];
 	}
 
@@ -1974,7 +2055,7 @@ class Verto_Installer {
 			// (#F82B60) from the logo, as stronger glows over the near-black.
 			[ '_id' => self::eid(), 'name' => 'Vertek', 'focus' => 'Technical Sales, Service & Engineering', 'color' => '#F82B60', 'bg' => '#0E1013',
 			  'face_gradient' => 'radial-gradient(60% 55% at 85% 10%, rgba(248,43,96,0.34), transparent 65%), radial-gradient(55% 60% at 10% 90%, rgba(248,43,96,0.22), transparent 65%), #0E1013',
-			  'sectors' => "Fluid Power (pumps, seals, valves & hydraulics)\nHVAC\nDefense & Advanced Manufacturing\nIndustrial Automation\nCNC & Metalworking\nCompressors",
+			  'sectors' => "Flow Control\nHVAC\nDefense & Advanced Manufacturing\nIndustrial Automation\nCNC & Metalworking\nCompressors",
 			  'logo' => self::media_setting( $media, 'logo_vertek' ),
 			  'positioning' => 'Vertek recruits technical sales, service and engineering professionals for the manufacturers and distributors that keep industry moving – across the USA and Europe.',
 			  'link' => [ 'url' => verto_brand_url( 'vertek' ) ] ],
@@ -2424,7 +2505,7 @@ class Verto_Installer {
 					'object_position' => 'center bottom',
 				],
 				'features' => [
-					[ 'icon' => 'crosshair',   'title' => 'Product-Area Experts', 'body' => 'Every consultant specialises in a specific product area: Fluid Power, HVAC, Defense & Advanced Manufacturing, Industrial Automation, CNC & Metalworking and Compressors.' ],
+					[ 'icon' => 'crosshair',   'title' => 'Product-Area Experts', 'body' => 'Every consultant specialises in a specific product area: Flow Control, HVAC, Defense & Advanced Manufacturing, Industrial Automation, CNC & Metalworking and Compressors.' ],
 					[ 'icon' => 'bar-chart-3', 'title' => 'Verto Engage',        'body' => 'Our flagship model with a 100% success rate, an extended candidate guarantee, and the initial fee taken off on a successful hire.' ],
 					[ 'icon' => 'trending-up', 'title' => 'Sales Floor To Shop Floor', 'body' => 'Regional and national sales & service talent, plus the onsite manufacturing, engineering and internal sales teams who deliver.' ],
 					[ 'icon' => 'handshake',   'title' => 'World-Class NPS',     'body' => 'We capture feedback from every candidate and client interaction to hold ourselves to the highest standard.' ],
@@ -2449,7 +2530,7 @@ class Verto_Installer {
 				// Nov 2026 (Alex, round 18): the client's own sector photos on
 				// the cards (Edison-style), cropped from their supplied mock.
 				'specialisms' => [
-					[ 'icon' => 'gauge',       'image' => 'vertek_spec_fluidpower',  'title' => 'Fluid Power',                      'description' => 'Pumps, seals, valves and hydraulics, plus pneumatics, actuation, filtration and flow control.' ],
+					[ 'icon' => 'gauge',       'image' => 'vertek_spec_fluidpower',  'title' => 'Flow Control',                     'description' => 'Pumps, Valves, Process Instrumentation, Actuators, Seals and Filtration.' ],
 					[ 'icon' => 'cog',         'image' => 'vertek_spec_hvac',        'title' => 'HVAC',                             'description' => 'Air handlers, ventilation, refrigeration, heat pumps, boilers, plumbing and aftermarket.' ],
 					[ 'icon' => 'line-chart',  'image' => 'vertek_spec_defense',     'title' => 'Defense & Advanced Manufacturing', 'description' => 'Defence, aerospace, space, semiconductor and robotics, with ITAR and clearance handled.' ],
 					[ 'icon' => 'cpu',         'image' => 'vertek_spec_automation',  'title' => 'Industrial Automation',            'description' => 'Sensors, PLCs, HMI, connectors, automated machinery and conveyors.' ],
@@ -2533,7 +2614,7 @@ class Verto_Installer {
 				'positioning' => "Vertek recruits technical sales, service and engineering professionals for the manufacturers and distributors that keep industry moving – across the USA and Europe. Every consultant owns one product area. That's why it works.",
 				'what_we_do' => [
 					'headline'   => 'Embedded in the industries that build the world.',
-					'paragraphs' => "Fluid power, HVAC, rotating equipment, industrial automation and US advanced manufacturing: these are the industries we know inside out. Every consultant specialises in a product area and stays close enough to add genuine insight to every conversation.\n\nFor Senior Leadership, VPs, Directors and Founders, we operate as an extension of the leadership team. Discreet, accountable and never transactional.",
+					'paragraphs' => "Flow control, HVAC, rotating equipment, industrial automation and US advanced manufacturing: these are the industries we know inside out. Every consultant specialises in a product area and stays close enough to add genuine insight to every conversation.\n\nFor Senior Leadership, VPs, Directors and Founders, we operate as an extension of the leadership team. Discreet, accountable and never transactional.",
 				],
 				'proof' => [
 					'100% success rate on Verto Engage',
@@ -2558,7 +2639,7 @@ class Verto_Installer {
 				'reviews_body' => '',
 				'team_focus' => 'Technical sales & engineering search.',
 				'insights'   => [
-					[ 'title' => 'Fluid Power Sales Engineer Salary Guide – UK & US, 2026',
+					[ 'title' => 'Flow Control Sales Engineer Salary Guide – UK & US, 2026',
 					  'excerpt' => 'Base, OTE, equity and benefit benchmarks across hydraulics, pneumatics and compressed air distributors.',
 					  'image' => 'insight_fluidpower' ],
 					[ 'title' => 'Advanced manufacturing talent trends: defence, semis and robotics',
@@ -2616,7 +2697,7 @@ class Verto_Installer {
 				// Round 4, item 12: mirrors the client's six sectors + the two
 				// cross-cutting desks.
 				'sectors_served' => [
-					'Fluid power – pumps, seals, valves & hydraulics',
+					'Flow control – pumps, valves, process instrumentation, actuators, seals and filtration',
 					'HVAC',
 					'Defense & advanced manufacturing',
 					'Industrial automation',
@@ -3085,10 +3166,17 @@ class Verto_Installer {
 		}
 		// Nov 2026 (Alex, round 19): the whole-team grid on ABOUT becomes
 		// the "Speak to a specialist" band – one rotating photo at a time.
-		$about[] = self::section( [ self::widget( 'verto-specialist-band', [
+		// Dec 2026 (Alex): Vertek swaps the two team sections - the whole-team
+		// strip (previously on Clients) lives on ABOUT, and Clients keeps the
+		// rotating specialist band only.
+		if ( 'vertek' === $brand ) {
+			$about[] = self::section( [ $team_strip ], 'verto-bs' );
+		} else {
+			$about[] = self::section( [ self::widget( 'verto-specialist-band', [
 				'brand'    => $brand,
 				'cta_link' => [ 'url' => '/clients#contact' ],
 			] ) ], 'verto-bs' );
+		}
 		$about[] = self::section( [ self::widget( 'verto-cta-band', [
 			'heading'   => 'Ready to talk?',
 			'cta1_text' => "Hire with $name",
@@ -3132,7 +3220,7 @@ class Verto_Installer {
 				'headline'  => $c['clients_split']['headline'] ?? 'A partnership, not a placement.',
 				'body'      => $c['clients_split']['body'] ?? "We exist to find you the best technical commercial talent on the market – and we've earned that right by building trust with our partners over more than a decade.\n\nEvery consultant specialises in a product area. We recruit across the manufacturer and distributor landscape and represent your business as if it were our own.",
 				'image'     => self::media_setting( $media, [ 'edison-lux' => 'edison_epc_v2', 'vertek' => 'insight_fluidpower', 'modulr' => 'modulr_spec_architecture' ][ $brand ] ?? $c['hero']['image'] ),
-				'image_alt' => [ 'edison-lux' => 'Cranes over an EPC construction site', 'vertek' => 'Hydraulic manifold and hoses on a fluid power assembly', 'modulr' => 'An architecture studio at work' ][ $brand ] ?? $c['hero']['alt'],
+				'image_alt' => [ 'edison-lux' => 'Cranes over an EPC construction site', 'vertek' => 'Hydraulic manifold and hoses on a flow control assembly', 'modulr' => 'An architecture studio at work' ][ $brand ] ?? $c['hero']['alt'],
 				// Nov 2026 (Alex): colour beats black-and-white on Vertek.
 				// Round 68 (Alex): Edison keeps the colour EPC shot too.
 				'grayscale' => in_array( $brand, [ 'vertek', 'edison-lux' ], true ) ? '' : 'yes',
@@ -3234,7 +3322,10 @@ class Verto_Installer {
 				'items'   => array_map( fn( $st ) => [ '_id' => self::eid(), 'icon' => '', 'title' => $st['value'], 'body' => $st['label'] ], $c['stats'] ),
 			] ) ], 'verto-bs' );
 		}
-		$clients[] = self::section( [ $team_strip ], 'verto-bs' );
+		// Dec 2026 (Alex): Vertek's whole-team strip moved to the About page.
+		if ( 'vertek' !== $brand ) {
+			$clients[] = self::section( [ $team_strip ], 'verto-bs' );
+		}
 		// Oct 2026 (Martin via Alex): "Speak to a specialist" – rotating
 		// consultants + the newest live vacancy, filling out the quiet bottom
 		// stretch of the clients page.

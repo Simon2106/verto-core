@@ -389,7 +389,9 @@ body.verto-nav-open .verto-header__menu li.verto-nav-last-brand::after { display
 .verto-header__cta:hover { filter: brightness(1.15); transform: translateY(-1px); color: var(--ink-foreground); }
 .verto-header__burger { display: inline-flex; flex-direction: column; gap: 4px; margin-left: auto; background: none; border: 0; padding: 0.5rem; cursor: pointer; }
 @media (min-width: 1024px) { .verto-header__burger { display: none; } }
-.verto-header__burger span { width: 20px; height: 2px; background: var(--foreground); }
+/* Dec 2026 (Alex): burger reads in the brand accent on every site -
+   gold on Verto People, each brand's colour on its own site. */
+.verto-header__burger span { width: 20px; height: 2px; background: var(--accent); }
 body.verto-nav-open .verto-header__nav { display: block; position: absolute; top: 5rem; left: 0; right: 0; background: var(--background); border-bottom: 1px solid var(--border); padding: 1.5rem; }
 body.verto-nav-open .verto-header__menu { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
 

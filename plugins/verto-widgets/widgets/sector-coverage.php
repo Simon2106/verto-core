@@ -50,7 +50,7 @@ class Verto_Widget_Sector_Coverage extends \Elementor\Widget_Base {
 				[ 'wordmark' => 'VERTEK', 'descriptor' => 'Engineering, Sales & Manufacturing',
 				  'color' => '#F82B60',
 				  'link_text' => 'Enter Vertek', 'link' => [ 'url' => '#' ],
-				  'items' => "Fluid Power (pumps, seals, valves & hydraulics)\nHVAC\nDefense & Advanced Manufacturing\nIndustrial Automation\nCNC & Metalworking\nCompressors" ],
+				  'items' => "Flow Control\nHVAC\nDefense & Advanced Manufacturing\nIndustrial Automation\nCNC & Metalworking\nCompressors" ],
 				// Round 4, item 13: ModulR trimmed to three sectors (Interior
 				// Design & Fit-out dropped pending client decision).
 				[ 'wordmark' => 'MODULR', 'descriptor' => 'Built Environment',

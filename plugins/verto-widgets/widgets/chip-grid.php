@@ -25,7 +25,7 @@ class Verto_Widget_Chip_Grid extends \Elementor\Widget_Base {
 			// ModulR has no sectorsServed in the prototype data; these Vertek
 			// sectors are the prototype's only real chip-grid content.
 			'default' => [
-				[ 'label' => 'Fluid power & flow control' ],
+				[ 'label' => 'Flow control' ],
 				[ 'label' => 'HVAC & refrigeration' ],
 				[ 'label' => 'Rotating equipment & turbomachinery' ],
 				[ 'label' => 'CNC & precision engineering (US)' ],

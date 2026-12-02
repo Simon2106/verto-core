@@ -71,7 +71,7 @@ class Verto_Widget_Jobs_Board extends \Elementor\Widget_Base {
 			'Industrial Automation'           => [ 'automation', 'robot', 'plc', 'sensor' ],
 			'Defense & Advanced Manufacturing'=> [ 'defen', 'aerospace', 'manufactur' ],
 			'HVAC'                            => [ 'hvac', 'air', 'refriger', 'heat', 'vent' ],
-			'Fluid Power'                     => [ 'fluid', 'pump', 'hydraul', 'seal', 'valve', 'pneumatic' ],
+			'Flow Control'                    => [ 'flow control', 'fluid', 'pump', 'hydraul', 'seal', 'valve', 'pneumatic', 'instrument', 'actuat', 'filtrat' ],
 		],
 	];
 
@@ -312,14 +312,10 @@ class Verto_Widget_Jobs_Board extends \Elementor\Widget_Base {
 					$prod_chips[ $jobs[ $jk ]['chip'] ] = true;
 				}
 			}
-			// chips keep the vocabulary's order
-			$ordered = [];
-			foreach ( self::PRODUCT_CHIPS[ $brand_scope ] ?? [] as $label => $keys ) {
-				if ( isset( $prod_chips[ $label ] ) ) {
-					$ordered[] = $label;
-				}
-			}
-			$prod_chips = $ordered ?: array_keys( $prod_chips );
+			// Dec 2026 (Alex): the client board always offers the brand's FULL
+			// fixed specialism vocabulary - the six chips mirror the Vincere
+			// dropdown, whether or not every specialism has a live role today.
+			$prod_chips = array_keys( self::PRODUCT_CHIPS[ $brand_scope ] ?? [] ) ?: array_keys( $prod_chips );
 		}
 		$products = $client ? $prod_chips : ( $live ? array_values( array_filter( array_unique( array_column( $live, 'product' ) ) ) ) : [] );
 		if ( ! $client ) {
@@ -454,7 +450,9 @@ class Verto_Widget_Jobs_Board extends \Elementor\Widget_Base {
 						</div>
 						<?php endif; ?>
 						<?php if ( $client ) : ?>
-							<?php if ( count( $regions ) >= 2 ) : // Round 55 (Alex): USA / Europe instead of every location ?>
+							<?php // Round 55 (Alex): USA / Europe instead of every location.
+							      // Dec 2026 (Alex): always shown on client boards. ?>
+							<?php if ( true ) : ?>
 							<div class="verto-jobs__group">
 								<div class="verto-jobs__grouplabel">Region</div>
 								<div class="verto-jobs__chips" data-filter-group="region">
