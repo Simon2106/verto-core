@@ -21,6 +21,25 @@ function verto_current_brand(): string {
 	return in_array( $opt, VERTO_BRANDS, true ) ? $opt : 'verto';
 }
 
+/**
+ * Favicons (Dec 2026): per-brand icon set shipped with the theme - the gold
+ * V on navy for the group, the brand avatar marks for the three brand sites.
+ * A Site Icon set in the customiser takes precedence (WP prints its own
+ * tags, so we stand down).
+ */
+add_action( 'wp_head', function () {
+	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
+		return;
+	}
+	$base = get_stylesheet_directory_uri() . '/assets/img/favicons/' . verto_current_brand();
+	$v    = rawurlencode( (string) wp_get_theme()->get( 'Version' ) );
+	echo '<link rel="icon" type="image/png" sizes="32x32" href="' . esc_url( $base . '-favicon-32.png?v=' . $v ) . '">' . "\n";
+	echo '<link rel="icon" type="image/png" sizes="16x16" href="' . esc_url( $base . '-favicon-16.png?v=' . $v ) . '">' . "\n";
+	echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url( $base . '-favicon-192.png?v=' . $v ) . '">' . "\n";
+	echo '<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( $base . '-apple-touch-icon.png?v=' . $v ) . '">' . "\n";
+	echo '<link rel="shortcut icon" href="' . esc_url( $base . '.ico?v=' . $v ) . '">' . "\n";
+}, 5 );
+
 /** Google Fonts per brand (guideline typography). */
 function verto_font_url(): string {
 	$sets = [

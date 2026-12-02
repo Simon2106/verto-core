@@ -957,7 +957,7 @@ class Verto_Installer {
 
 	/** Standing-vacancies schema version – bump to re-assert the matrix on Rebuild. */
 	// 0.22.14: Miami → New York (client relocated the planned US ModulR office).
-	const JOBS_STRUCTURE = 'jobs-0.22.99';
+	const JOBS_STRUCTURE = 'jobs-0.22.101';
 
 	/** Shared "what you get" list – senior desks (perks language mirrors What We Offer). */
 	private static function job_offer_senior(): string {
@@ -1001,7 +1001,7 @@ class Verto_Installer {
 				'brand'    => 'edison-lux',
 				'location' => 'Austin, TX',
 				'level'    => 'Senior',
-				'package'  => 'Competitive base + 40% commission + share scheme',
+				'package'  => '',
 				'content'  =>
 					'<p>Edison Lux is Verto\'s US energy brand: power generation, transmission &amp; distribution, renewables and the EPCs building all of it. The market is short of good people and long on projects – and this desk comes with live clients, a warm network and a brand that\'s already known in the sector.</p>'
 					. '<p>We\'re looking for an experienced recruiter to own a market of their own: build it, bill it, and eventually hire underneath it. You\'ll run the full 360 from our Austin office at 5900 Balcones Drive – US headquarters, same playbook and incentives as the UK.</p>'
@@ -1014,7 +1014,7 @@ class Verto_Installer {
 				'brand'    => 'edison-lux',
 				'location' => 'Austin, TX',
 				'level'    => 'Entry-level',
-				'package'  => 'Competitive base + uncapped commission + share scheme',
+				'package'  => '',
 				'content'  =>
 					'<p>A seat on the Edison Lux desk in Austin for a recruiter with at least 12 months\' recruitment experience who wants a bigger market and a faster ladder. US power and energy is one of the busiest staffing markets in the country – you\'ll learn it from consultants who already bill in it.</p>'
 					. '<p>You\'ll start with structured training, live roles and a clear published path from consultant to senior. The commission is uncapped from day one, and every target hit counts towards the incentive trips.</p>'
@@ -1028,7 +1028,7 @@ class Verto_Installer {
 				'brand'    => 'vertek',
 				'location' => 'Solent, UK',
 				'level'    => 'Senior',
-				'package'  => 'Competitive base + 40% commission + share scheme',
+				'package'  => '',
 				'content'  =>
 					'<p>Vertek is the group\'s engineering brand: technical sales, service and engineering across fluid power, HVAC, industrial automation, CNC &amp; metalworking and advanced manufacturing – US and Europe. It\'s Verto\'s largest team, and it\'s still short of senior hands.</p>'
 					. '<p>This is a senior 360 seat at the Arena Business Centre on the Solent – where Verto started – with the freedom to own a vertical outright: your clients, your market map, your name on it. Prove the desk and the next step is building a team under it.</p>'
@@ -1041,7 +1041,7 @@ class Verto_Installer {
 				'brand'    => 'vertek',
 				'location' => 'Solent, UK',
 				'level'    => 'Entry-level',
-				'package'  => 'Competitive base + uncapped commission',
+				'package'  => '',
 				'content'  =>
 					'<p>Join the Vertek desk at Verto\'s Solent home with at least 12 months\' recruitment experience behind you. Engineering and technical sales recruitment rewards people who learn their market properly – and our structured L&amp;D is built to get you there fast, sat beside consultants who already own their verticals.</p>'
 					. '<p>You\'ll take on live engineering roles from week one with a clear, published route to senior consultant. Nothing here is capped: not the commission, not the ladder, not the trips.</p>'
@@ -1055,7 +1055,7 @@ class Verto_Installer {
 				'brand'    => 'vertek',
 				'location' => 'Austin, TX',
 				'level'    => 'Senior',
-				'package'  => 'Competitive base + 40% commission + share scheme',
+				'package'  => '',
 				'content'  =>
 					'<p>Vertek\'s US desk runs HVAC, fluid power, compressors and industrial automation out of Austin – markets where the skills shortage is real and clients pay for people who actually know the difference between a chiller and a cooling tower.</p>'
 					. '<p>We want an experienced 360 recruiter to own one of those verticals from our US headquarters at 5900 Balcones Drive. The UK team\'s client base crosses the Atlantic with you; the market you build in the US is yours.</p>'
@@ -1068,7 +1068,7 @@ class Verto_Installer {
 				'brand'    => 'vertek',
 				'location' => 'Austin, TX',
 				'level'    => 'Entry-level',
-				'package'  => 'Competitive base + uncapped commission + share scheme',
+				'package'  => '',
 				'content'  =>
 					'<p>Twelve months into recruitment and ready for a proper market? Vertek\'s Austin desk covers HVAC, fluid power and industrial automation across the US – deep, technical, and nowhere near saturated. You\'ll learn it with structured training and a manager whose desk you can copy.</p>'
 					. '<p>Clear ladder, uncapped commission, and the same incentives as every other Verto desk: hit target and you\'re on the plane with everyone else.</p>'
