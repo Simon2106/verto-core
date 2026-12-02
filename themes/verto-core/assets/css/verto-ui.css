@@ -234,11 +234,12 @@ h1, h2, h3 {
 .verto-hero__ctas { margin-top: 2.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
 /* Stats strip */
-.verto-stats { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid color-mix(in oklab, var(--ink-foreground) 14%, transparent); padding-block: 3.5rem 5rem; }
+.verto-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid color-mix(in oklab, var(--ink-foreground) 14%, transparent); padding-block: 3.5rem 5rem; }
 @media (min-width: 768px) { .verto-stats { grid-template-columns: repeat(4, 1fr); } }
 .verto-stats__item { padding: 0.5rem 1.5rem; text-align: center; }
+@media (max-width: 639px) { .verto-stats__item { padding-inline: 0.5rem; } }
 .verto-stats__item + .verto-stats__item { border-left: 1px solid color-mix(in oklab, var(--ink-foreground) 12%, transparent); }
-.verto-stats__value { font-family: var(--font-display); font-size: clamp(1.875rem, 3vw, 2.25rem); letter-spacing: -0.02em; color: var(--accent); }
+.verto-stats__value { font-family: var(--font-display); font-size: clamp(1.125rem, 4.6vw, 2.25rem); letter-spacing: -0.02em; color: var(--accent); }
 .verto-stats__label { margin-top: 0.75rem; font-size: 10px; text-transform: uppercase; letter-spacing: 0.24em; opacity: 0.6; }
 
 /* ── Brand tiles (logo-led flip cards) ── */
@@ -589,6 +590,13 @@ figure.verto-quote { margin: 0; }
 .verto-jobs__row[hidden] { display: none; }
 .verto-jobs__row:hover { background: color-mix(in oklab, var(--ink-foreground) 3%, transparent); color: inherit; }
 .verto-jobs__rowmain { min-width: 0; flex: 1; }
+/* Dec 2026 mobile QA: at phone width the title shared its line with the
+   location and Apply pill and wrapped one word per line - the main block
+   now takes the full row, location + Apply drop beneath it. */
+@media (max-width: 639px) {
+	.verto-jobs__rowmain { flex-basis: 100%; }
+	.verto-jobs__row { row-gap: 0.25rem; }
+}
 .verto-jobs__meta { display: flex; gap: 0.75rem; align-items: baseline; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.22em; }
 .verto-jobs__meta .lvl, .verto-jobs__meta .sep { opacity: 0.55; }
 .verto-jobs__title { margin-top: 0.5rem; font-family: var(--font-display); font-size: clamp(1.25rem, 2vw, 1.5rem); letter-spacing: -0.01em; }
@@ -1383,6 +1391,10 @@ body.verto-brand-edison-lux .vbs-statcard__value {
 .verto-sectors__body + .verto-sectors__body { margin-top: 1rem; }
 .verto-sectors__groups { display: flex; flex-direction: column; gap: 2.5rem; }
 .verto-sectors__head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; }
+/* Dec 2026 mobile QA: the nowrap "Enter brand" link + long brand titles
+   pushed the group past the viewport (6-40px page wiggle on phones). */
+.verto-sectors__groups, .verto-sectors__group, .verto-sectors__grid { min-width: 0; }
+@media (max-width: 639px) { .verto-sectors__head { flex-wrap: wrap; } }
 .verto-sectors__id { display: flex; align-items: baseline; gap: 0.75rem; }
 .verto-sectors__dot { width: 8px; height: 8px; border-radius: 50%; align-self: center; flex-shrink: 0; }
 .verto-sectors__wordmark { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; letter-spacing: -0.02em; }
@@ -2597,3 +2609,17 @@ body.verto-brand-edison-lux .vbs-story__narr {
 }
 body.verto-brand-edison-lux .vbs-story__paras { gap: 1rem; font-size: 1.0625rem; line-height: 1.7; }
 body.verto-brand-edison-lux .vbs-story__narr { gap: 1.75rem; }
+
+
+/* ── Dec 2026 colour QA ──────────────────────────────────────────────────────
+   hello-elementor's reset.css paints button:hover / button:focus its stock
+   magenta (#c36). Any <button> without an explicit hover background
+   inherited it - the pink burger Alex caught on the group site. Re-assert
+   each component's intended state (all at >= button:hover specificity). */
+.verto-header__burger:hover, .verto-header__burger:focus { background: none; }
+.verto-jobs__clear:hover, .verto-jobs__clear:focus { background: none; color: var(--accent); }
+.verto-events__play:hover, .verto-events__play:focus { background: transparent; }
+.verto-chip:hover, .verto-chip:focus { background: color-mix(in oklab, var(--ink-foreground) 10%, transparent); color: var(--ink-foreground); }
+.verto-chip.is-active:hover, .verto-chip.is-active:focus { background: var(--accent); border-color: var(--accent); color: var(--ink); }
+.btn-primary:hover, .btn-primary:focus { background: var(--brand); color: var(--brand-foreground); }
+.btn-ghost-outline:hover, .btn-ghost-outline:focus { background: transparent; }
