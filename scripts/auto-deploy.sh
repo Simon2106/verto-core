@@ -12,7 +12,10 @@ set -u
 
 REPO=/home/forge/verto-core
 LOG=/home/forge/verto-deploy.log
-SITES="verto-wp.on-forge.com edisonlux-wp.on-forge.com modulr-wp.on-forge.com vertek-wp.on-forge.com"
+# Dec 2026 go-live: the sites moved to their production domains (the Forge
+# folder renames came with them). Old names kept the [ -d ] guard quiet, so
+# rebuilds silently stopped - hence this list MUST track the folder names.
+SITES="vertopeople.com edison-lux.com modulrglobal.com vertekglobal.com"
 
 # Never run two deploys at once (a rebuild can outlast the 2-min cron gap).
 exec 9>/tmp/verto-deploy.lock
