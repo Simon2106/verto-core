@@ -72,6 +72,20 @@ class Verto_Vincere {
 		'11873' => 'modulr',
 		'11874' => 'vertek',
 	];
+	/**
+	 * Dec 2026: this tenant exposes NO custom-field definition endpoint, so
+	 * the per-brand specialism dropdowns ("Edison Lux" / "ModulR Global" /
+	 * "Vertek") cannot be resolved by name or option id. Vincere does send
+	 * each selection's ORDINAL position in `field_values` (1-based, verified
+	 * against website_sector where position 6 = its 6th option), and the six
+	 * options per brand are fixed - so the ordinal maps straight to the
+	 * label. Order below mirrors each dropdown exactly as configured.
+	 */
+	const SPEC_ORDINALS = [
+		'edison-lux' => [ 'Power Generation', 'Combined Cycle & Gas Generation', 'Renewables & Energy Transition', 'Biomass, EFW & Waste-to-Energy', 'Nuclear', 'EPC – Construction & Commissioning' ],
+		'modulr'     => [ 'Architecture', 'Interior Design', 'Data Centre Construction & Engineering', 'Data Centre Facilities Management & Operations', 'Structural Engineering', 'Building Services & FM' ],
+		'vertek'     => [ 'Flow Control', 'HVAC', 'Defense & Advanced Manufacturing', 'Industrial Automation', 'CNC & Metalworking', 'Compressors' ],
+	];
 	const TR_OAUTH_STATE = 'verto_vincere_oauth_state';
 	// v2: verto_job became public with the /jobs/ rewrite slug (job detail
 	// pages) – bumping forces the one-time soft flush in register_rewrite().
@@ -1243,12 +1257,26 @@ class Verto_Vincere {
 		// board chips filter on the exact vocabulary.
 		$spec_defs = self::specialism_field_defs();
 		$specs     = [];
+		$ordinals  = [];
 		foreach ( (array) $rows as $sp_row ) {
 			if ( ! is_array( $sp_row ) ) {
 				continue;
 			}
 			$sp_key = (string) ( $sp_row['key'] ?? '' );
-			if ( '' === $sp_key || ! isset( $spec_defs[ $sp_key ] ) ) {
+			if ( '' === $sp_key || self::SECTOR_FIELD_KEY === $sp_key ) {
+				continue;
+			}
+			// No definitions on this tenant: any OTHER combo-box row on the
+			// position is a brand specialism dropdown - keep its 1-based
+			// ordinal, resolved against the job's brand after the sector scan.
+			if ( ! isset( $spec_defs[ $sp_key ] ) ) {
+				if ( 'COMBO_BOX' === (string) ( $sp_row['type'] ?? '' ) ) {
+					foreach ( (array) ( $sp_row['field_values'] ?? [] ) as $ov ) {
+						if ( is_numeric( $ov ) && (int) $ov >= 1 && (int) $ov <= 6 ) {
+							$ordinals[] = (int) $ov;
+						}
+					}
+				}
 				continue;
 			}
 			$sp_vals = [];
@@ -1316,12 +1344,21 @@ class Verto_Vincere {
 			update_post_meta( $post_id, '_brand_raw', $value );
 			break;
 		}
+		$now_brand = (string) get_post_meta( $post_id, '_brand', true );
+		$spec_text = '';
 		if ( $specs ) {
-			$now_brand = (string) get_post_meta( $post_id, '_brand', true );
 			$spec_text = $specs[ $now_brand ] ?? (string) reset( $specs );
-			if ( '' !== $spec_text ) {
-				update_post_meta( $post_id, '_product_area', $spec_text );
+		} elseif ( $ordinals && isset( self::SPEC_ORDINALS[ $now_brand ] ) ) {
+			$labels = [];
+			foreach ( array_unique( $ordinals ) as $ov ) {
+				if ( isset( self::SPEC_ORDINALS[ $now_brand ][ $ov - 1 ] ) ) {
+					$labels[] = self::SPEC_ORDINALS[ $now_brand ][ $ov - 1 ];
+				}
 			}
+			$spec_text = sanitize_text_field( implode( ', ', $labels ) );
+		}
+		if ( '' !== $spec_text ) {
+			update_post_meta( $post_id, '_product_area', $spec_text );
 		}
 	}
 

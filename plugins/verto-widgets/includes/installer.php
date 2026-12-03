@@ -927,12 +927,12 @@ class Verto_Installer {
 			],
 			'austin' => [
 				'name'    => 'Austin, TX',
-				'address'  => '5900 Balcones Drive, Austin, TX – US headquarters',
+				'address'  => '515 Congress Avenue, Austin, TX – US headquarters',
 				// Round 9, item 24: the client's favourite daytime river/kayaks
 				// skyline leads; the rooftop drinks team photo joins the gallery.
 				'skyline' => 'skyline_us',
 				'photos'  => [ 'austin_rooftop', 'summit_04', 'barcelona_03' ],
-				'blurb'   => '5900 Balcones Drive is Verto\'s US headquarters and the launch pad for the American build-out. It runs on the same playbook as the Solent office – same values, same incentives, same trips – with the US energy and industrial markets on the other end of the phone.',
+				'blurb'   => '515 Congress Avenue is Verto\'s US headquarters and the launch pad for the American build-out. It runs on the same playbook as the Solent office – same values, same incentives, same trips – with the US energy and industrial markets on the other end of the phone.',
 				'note'    => '',
 			],
 			'newyork' => [
@@ -1782,7 +1782,7 @@ class Verto_Installer {
 				// careers locations section.
 				self::widget( 'verto-footprint', [ 'items' => [
 					[ '_id' => self::eid(), 'note' => 'Where it started – Feb 2020', 'name' => 'Solent, UK', 'line1' => 'Arena Business Centre, Havant, Portsmouth', 'line2' => 'Vertek · ModulR · Verto Life Sciences', 'image' => self::media_setting( $media, 'skyline_uk' ), 'link' => [ 'url' => '/careers#locations' ] ],
-					[ '_id' => self::eid(), 'note' => 'US HQ', 'name' => 'Austin, TX', 'line1' => '5900 Balcones Drive, Austin', 'line2' => 'Edison Lux · Vertek', 'image' => self::media_setting( $media, 'skyline_us' ), 'link' => [ 'url' => '/careers#locations' ] ],
+					[ '_id' => self::eid(), 'note' => 'US HQ', 'name' => 'Austin, TX', 'line1' => '515 Congress Avenue, Austin', 'line2' => 'Edison Lux · Vertek', 'image' => self::media_setting( $media, 'skyline_us' ), 'link' => [ 'url' => '/careers#locations' ] ],
 					[ '_id' => self::eid(), 'note' => 'Coming soon', 'name' => 'New York, NY', 'line1' => 'Opening soon', 'line2' => 'ModulR', 'image' => self::media_setting( $media, 'skyline_eu' ), 'link' => [ 'url' => '/careers#locations' ] ],
 				] ] ),
 			], 'verto-ink verto-container-pad' ),

@@ -24,7 +24,7 @@ class Verto_Widget_Footprint extends \Elementor\Widget_Base {
 			'fields' => $rep->get_controls(), 'title_field' => '{{{ name }}}',
 			'default' => [
 				[ 'note' => 'Where it started – Feb 2020', 'name' => 'Solent, UK', 'line1' => 'Arena Business Centre, Havant, Portsmouth', 'line2' => 'Vertek · ModulR · Verto Life Sciences' ],
-				[ 'note' => 'US HQ', 'name' => 'Austin, TX', 'line1' => '5900 Balcones Drive, Austin', 'line2' => 'Edison Lux · Vertek US' ],
+				[ 'note' => 'US HQ', 'name' => 'Austin, TX', 'line1' => '515 Congress Avenue, Austin', 'line2' => 'Edison Lux · Vertek US' ],
 				[ 'note' => 'Coming soon', 'name' => 'New York, NY', 'line1' => 'Opening soon', 'line2' => 'ModulR US' ],
 			],
 		] );
