@@ -27,7 +27,7 @@ function verto_current_brand(): string {
  * A Site Icon set in the customiser takes precedence (WP prints its own
  * tags, so we stand down).
  */
-add_action( 'wp_head', function () {
+function verto_favicon_tags(): void {
 	if ( function_exists( 'has_site_icon' ) && has_site_icon() ) {
 		return;
 	}
@@ -38,7 +38,12 @@ add_action( 'wp_head', function () {
 	echo '<link rel="icon" type="image/png" sizes="192x192" href="' . esc_url( $base . '-favicon-192.png?v=' . $v ) . '">' . "\n";
 	echo '<link rel="apple-touch-icon" sizes="180x180" href="' . esc_url( $base . '-apple-touch-icon.png?v=' . $v ) . '">' . "\n";
 	echo '<link rel="shortcut icon" href="' . esc_url( $base . '.ico?v=' . $v ) . '">' . "\n";
-}, 5 );
+}
+// Front end, wp-admin and the login screen all carry the brand favicon
+// (wp_head alone left admin tabs on the browser's letter fallback).
+add_action( 'wp_head', 'verto_favicon_tags', 5 );
+add_action( 'admin_head', 'verto_favicon_tags', 5 );
+add_action( 'login_head', 'verto_favicon_tags', 5 );
 
 /** Google Fonts per brand (guideline typography). */
 function verto_font_url(): string {
