@@ -79,10 +79,12 @@ class Verto_Widget_Jobs_Board extends \Elementor\Widget_Base {
 	 *  Unknown locations return '' and pass every region filter. */
 	private static function region_of( string $loc ): string {
 		$l = strtolower( $loc );
-		if ( preg_match( '/\b(usa|u\.s\.|united states|texas|austin|new york|canada)\b/', $l ) || preg_match( '/,\s*[a-z]{2},\s*usa/', $l ) ) {
+		// Dec 2026: Vincere now sends two-letter country codes ("Ferrybridge,
+		// GB", "Milan, IT", "Dublin, IE") - both rungs accept them.
+		if ( preg_match( '/\b(usa|us|u\.s\.|united states|texas|austin|new york|canada)\b/', $l ) || preg_match( '/,\s*[a-z]{2},\s*usa/', $l ) ) {
 			return 'usa';
 		}
-		if ( preg_match( '/\b(uk|united kingdom|england|scotland|wales|ireland|germany|france|spain|italy|netherlands|belgium|poland|sweden|norway|denmark|switzerland|austria|portugal|europe)\b/', $l ) ) {
+		if ( preg_match( '/\b(uk|gb|ie|de|fr|es|it|nl|be|pl|se|no|dk|ch|at|pt|cz|fi|lu|united kingdom|england|scotland|wales|ireland|germany|france|spain|italy|netherlands|belgium|poland|sweden|norway|denmark|switzerland|austria|portugal|europe)\b/', $l ) ) {
 			return 'europe';
 		}
 		return '';
