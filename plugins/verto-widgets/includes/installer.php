@@ -572,7 +572,7 @@ class Verto_Installer {
 	// Principal Consultant | Power & Energy).
 	// 0.22.22 (Alex): Simon/Gary/Charlotte into the team tranche, Megan and
 	// Louis retired, ops ordered after the consultants.
-	const TEAM_STRUCTURE = 'structure-0.22.104';
+	const TEAM_STRUCTURE = 'structure-0.22.110';
 
 	/**
 	 * The client's definitive team structure (Alex Hatfield, Aug 2026).
@@ -631,6 +631,8 @@ class Verto_Installer {
 			'Rex Reavley'      => [ 'linkedin' => 'https://www.linkedin.com/in/rex-reavley-3791b7253/', 'brands' => [ 'vertek' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'vertek-rex-reavley-sq.jpg' ],
 			'Olivia Pinhorne'  => [ 'linkedin' => 'https://uk.linkedin.com/in/olivia-pinhorne-6277aa334', 'brands' => [ 'vertek' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'vertek-olivia-pinhorne-sq.jpg' ],
 			'Hannah Gresses'   => [ 'linkedin' => 'https://www.linkedin.com/in/hannah-greses-81b0941a2/', 'brands' => [ 'vertek' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'vertek-hannah-gresses-sq.jpg' ],
+			// Dec 2026 (Alex): Austin joins the Vertek desk.
+			'Austin Moses'     => [ 'brands' => [ 'vertek' ], 'tier2' => 'rec', 'tier' => 'team', 'role' => 'Recruitment Consultant', 'photo' => 'vertek-austin-moses-sq.jpg' ],
 			'Hannah Benneyworth' => [ 'linkedin' => 'https://www.linkedin.com/in/hannah-benneyworth/', 'brands' => [ 'vertek' ], 'tier2' => 'lead', 'tier' => 'team', 'role' => 'Lead Recruitment Consultant', 'photo' => 'vertek-hannah-benneyworth-sq.jpg' ],
 			'Nolan Escover'      => [ 'linkedin' => 'https://www.linkedin.com/in/nolan-escover-8804b0195/', 'brands' => [ 'vertek' ], 'tier2' => 'senior', 'tier' => 'team', 'role' => 'Senior Recruitment Consultant', 'photo' => 'vertek-nolan-escover-sq.jpg' ],
 			/* ── The team – Verto Life Sciences (sits with the group) ── */
@@ -766,7 +768,7 @@ class Verto_Installer {
 
 	/** Team-photo batch version – bump when the client sends new treated
 	 *  headshots so existing installs swap them in on their next Rebuild. */
-	const TEAM_PHOTOS = 'photos-0.22.104'; // Dec 2026: Jake P + Alice F branded squares
+	const TEAM_PHOTOS = 'photos-0.22.110'; // Dec 2026: Austin Moses joins
 	// Round 42 (Nov 2026): the client's approved Insights articles, shipped as
 	// assets/blogs/{brand}.json (parsed from their Drive PDF + thumbnail
 	// drops). Bump when a new batch lands; entries are keyed so re-runs
