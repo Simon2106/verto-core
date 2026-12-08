@@ -312,6 +312,11 @@ class Verto_Installer {
 			// Round 9, item 24: the client's favourite real Austin skyline
 			// (daytime, river + kayaks) – supersedes skyline-us.jpg.
 			'skyline_us'    => 'austin-skyline.jpg',
+			// Dec 2026 (Alex): real Austin office photos - the team under the
+			// Vertek wall, the dinner, and the night out.
+			'austin_office_01' => 'austin-office-01.jpg',
+			'austin_dinner_01' => 'austin-dinner-01.jpg',
+			'austin_social_01' => 'austin-social-01.jpg',
 			'skyline_eu'    => 'skyline-eu.jpg',
 			// Round 9, item 24: rooftop drinks team photo for the Austin
 			// office gallery.
@@ -931,7 +936,9 @@ class Verto_Installer {
 				// Round 9, item 24: the client's favourite daytime river/kayaks
 				// skyline leads; the rooftop drinks team photo joins the gallery.
 				'skyline' => 'skyline_us',
-				'photos'  => [ 'austin_rooftop', 'summit_04', 'barcelona_03' ],
+				// Dec 2026 (Alex): the real Austin set replaces the borrowed
+				// summit/Barcelona shots.
+				'photos'  => [ 'austin_office_01', 'austin_rooftop', 'austin_dinner_01', 'austin_social_01' ],
 				'blurb'   => '515 Congress Avenue is Verto\'s US headquarters and the launch pad for the American build-out. It runs on the same playbook as the Solent office – same values, same incentives, same trips – with the US energy and industrial markets on the other end of the phone.',
 				'note'    => '',
 			],
@@ -1679,7 +1686,7 @@ class Verto_Installer {
 				// the Spinnaker photo arrives (the London skyline was wrong).
 				self::widget( 'verto-footprint', [ 'items' => [
 					[ '_id' => self::eid(), 'note' => 'Founding office', 'name' => 'Solent, UK', 'line1' => 'Where Verto started in 2020. Our largest office.', 'line2' => 'Vertek · ModulR · Life Sciences', 'image' => self::media_setting( $media, 'skyline_uk' ) ],
-					[ '_id' => self::eid(), 'note' => 'US headquarters', 'name' => 'Austin, TX', 'line1' => 'Edison Lux and the Vertek US build-out.', 'line2' => 'The fastest-growing part of the group', 'image' => self::media_setting( $media, 'skyline_us' ) ],
+					[ '_id' => self::eid(), 'note' => 'US headquarters', 'name' => 'Austin, TX', 'line1' => 'Edison Lux and the Vertek US build-out.', 'line2' => 'The fastest-growing part of the group', 'image' => self::media_setting( $media, 'austin_office_01' ) ],
 					[ '_id' => self::eid(), 'note' => 'Coming soon', 'name' => 'New York, NY', 'line1' => "ModulR's US practice and founding desks.", 'line2' => 'Ground-floor opportunity', 'image' => self::media_setting( $media, 'skyline_eu' ) ],
 				] ] ),
 				// Round 9, item 25: #locations anchor – the About footprint
