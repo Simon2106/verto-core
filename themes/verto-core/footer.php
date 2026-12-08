@@ -63,6 +63,8 @@ $verto_is_brand_site = 'verto' !== $verto_brand;
 				<h4>Connect</h4>
 				<ul class="verto-footer__menu">
 					<li><a href="mailto:hello@vertogroup.com">hello@vertogroup.com</a></li>
+					<?php // Dec 2026 (Alex): office number on every site. ?>
+					<li><a href="tel:+442392985450">02392 985 450</a></li>
 					<li><a href="#">LinkedIn</a></li>
 				</ul>
 			</div>
@@ -103,6 +105,7 @@ $verto_is_brand_site = 'verto' !== $verto_brand;
 				<h4>Connect</h4>
 				<ul class="verto-footer__menu">
 					<li><a href="mailto:info@vertopeople.com">info@vertopeople.com</a></li>
+					<li><a href="tel:+442392985450">02392 985 450</a></li>
 					<li><a href="https://www.instagram.com/verto_people/" target="_blank" rel="noopener">Instagram</a></li>
 					<li><a href="<?php echo esc_url( home_url( '/contact' ) ); ?>">Join us</a></li>
 				</ul>
