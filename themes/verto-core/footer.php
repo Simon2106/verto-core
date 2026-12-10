@@ -71,7 +71,7 @@ $verto_is_brand_site = 'verto' !== $verto_brand;
 		</div>
 		<div class="verto-footer__legal">
 			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> <?php echo esc_html( $verto_name ); ?>, a Verto Group brand.</span>
-			<span class="verto-footer__legal-links"><a href="#">Privacy</a><a href="#">Terms</a></span>
+			<span class="verto-footer__legal-links"><a href="<?php echo esc_url( home_url( '/privacy' ) ); ?>">Privacy</a><a href="<?php echo esc_url( home_url( '/terms' ) ); ?>">Terms</a></span>
 		</div>
 	</div>
 </footer>
@@ -113,7 +113,7 @@ $verto_is_brand_site = 'verto' !== $verto_brand;
 		</div>
 		<div class="verto-footer__legal">
 			<span>© <?php echo esc_html( gmdate( 'Y' ) ); ?> Verto People. All rights reserved.</span>
-			<span class="verto-footer__legal-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></span>
+			<span class="verto-footer__legal-links"><a href="<?php echo esc_url( home_url( '/privacy' ) ); ?>">Privacy</a><a href="<?php echo esc_url( home_url( '/terms' ) ); ?>">Terms</a><a href="#">Cookies</a></span>
 		</div>
 	</div>
 </footer>

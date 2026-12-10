@@ -117,6 +117,7 @@ class Verto_Installer {
 				'intro'        => 'Every position we are hiring for on behalf of our clients right now. Search, filter, and apply direct.',
 			] ) ], 'verto-ink verto-container-pad' ),
 		] );
+		self::create_legal_pages();
 		self::setup_brand_menu( $brand );
 			return;
 		}
@@ -130,6 +131,7 @@ class Verto_Installer {
 		self::create_pages( $media );
 		self::create_brand_pages();
 		self::sweep_em_dashes();
+		self::create_legal_pages();
 		self::setup_menu();
 	}
 
@@ -1184,6 +1186,37 @@ class Verto_Installer {
 	 * Edison Lux install seeds the two Edison desks, never the whole group
 	 * board. The group site keeps its original options and full matrix.
 	 */
+	/* ── LEGAL PAGES (Dec 2026, Alex: restore Privacy Policy + Terms of Use
+	   from the old vertopeople.com; same pages on every brand site; footer
+	   links point at /privacy and /terms). Content lives verbatim in
+	   assets/legal/{privacy,terms}.html so a legal edit is a file edit +
+	   rebuild, not code. A Terms of Business for clients page will join
+	   them when the client sends the document. ── */
+	private static function create_legal_pages(): void {
+		$dir   = dirname( __DIR__ ) . '/assets/legal/';
+		$pages = [
+			'privacy' => [ 'Privacy Policy', 'privacy.html', 'How Verto People collects, uses and protects your personal data.' ],
+			'terms'   => [ 'Terms of Use',   'terms.html',   'The terms that govern your use of this website.' ],
+		];
+		foreach ( $pages as $slug => [ $title, $file, $body ] ) {
+			$html = file_exists( $dir . $file ) ? file_get_contents( $dir . $file ) : '';
+			if ( '' === trim( (string) $html ) ) continue;
+			self::upsert_page( $slug, $title, [
+				self::section( [
+					self::widget( 'verto-section-intro', [
+						'eyebrow' => 'Legal',
+						'lines'   => [ [ '_id' => self::eid(), 'line' => $title . '.' ] ],
+						'body'    => $body,
+					] ),
+					self::widget( 'text-editor', [
+						'editor'       => $html,
+						'_css_classes' => 'verto-prose',
+					] ),
+				], 'verto-container-pad' ),
+			] );
+		}
+	}
+
 	private static function seed_internal_jobs( string $brand = 'verto' ): void {
 		$scoped     = 'verto' !== $brand;
 		$opt_ver    = $scoped ? 'verto_installer_jobs_' . $brand : 'verto_installer_jobs';
