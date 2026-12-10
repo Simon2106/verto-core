@@ -379,6 +379,10 @@ class Verto_Installer {
 			// Nov 2026 (Alex, round 18): Vertek "What we cover" sector tiles,
 			// cropped from the client's supplied mock (Vertek image.png).
 			'vertek_spec_fluidpower'  => 'vertek-spec-fluidpower.jpg',
+			// Dec 2026 (Simon): client-supplied valves/pipework shot for the
+			// renamed Flow Control card (the old fluid-power image stays for
+			// anything else that references it).
+			'vertek_spec_flowcontrol' => 'vertek-spec-flowcontrol.jpg',
 			'vertek_spec_hvac'        => 'vertek-spec-hvac.jpg',
 			'vertek_spec_defense'     => 'vertek-spec-defense.jpg',
 			'vertek_spec_automation'  => 'vertek-spec-automation.jpg',
@@ -1853,12 +1857,8 @@ class Verto_Installer {
 					'lines' => [ [ '_id' => self::eid(), 'line' => 'Team Leaders.' ] ],
 				] ),
 				self::widget( 'verto-team-grid', [ 'mode' => 'all', 'tier2' => 'tl' ] ),
-				self::widget( 'verto-section-intro', [
-					'eyebrow' => '',
-					'size'  => 'verto-display-3',
-					'lines' => [ [ '_id' => self::eid(), 'line' => 'Principal Recruitment Consultants.' ] ],
-				] ),
-				self::widget( 'verto-team-grid', [ 'mode' => 'all', 'tier2' => 'principal' ] ),
+				// Dec 2026 (Simon): no Principal Recruitment Consultants right now,
+				// so that band is out until there are people to show.
 				self::widget( 'verto-section-intro', [
 					'eyebrow' => '',
 					'size'  => 'verto-display-3',
@@ -2572,7 +2572,7 @@ class Verto_Installer {
 				// Nov 2026 (Alex, round 18): the client's own sector photos on
 				// the cards (Edison-style), cropped from their supplied mock.
 				'specialisms' => [
-					[ 'icon' => 'gauge',       'image' => 'vertek_spec_fluidpower',  'title' => 'Flow Control',                     'description' => 'Pumps, Valves, Process Instrumentation, Actuators, Seals and Filtration.' ],
+					[ 'icon' => 'gauge',       'image' => 'vertek_spec_flowcontrol', 'title' => 'Flow Control',                     'description' => 'Pumps, Valves, Process Instrumentation, Actuators, Seals and Filtration.' ],
 					[ 'icon' => 'cog',         'image' => 'vertek_spec_hvac',        'title' => 'HVAC',                             'description' => 'Air handlers, ventilation, refrigeration, heat pumps, boilers, plumbing and aftermarket.' ],
 					[ 'icon' => 'line-chart',  'image' => 'vertek_spec_defense',     'title' => 'Defense & Advanced Manufacturing', 'description' => 'Defence, aerospace, space, semiconductor and robotics, with ITAR and clearance handled.' ],
 					[ 'icon' => 'cpu',         'image' => 'vertek_spec_automation',  'title' => 'Industrial Automation',            'description' => 'Sensors, PLCs, HMI, connectors, automated machinery and conveyors.' ],

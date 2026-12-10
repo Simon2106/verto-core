@@ -116,3 +116,16 @@ function verto_brand_url( string $brand ): string {
 	$urls = apply_filters( 'verto/brand_urls', $urls );
 	return $urls[ $brand ] ?? '#';
 }
+
+/**
+ * Dec 2026 (Simon): the group site has no client-jobs board, so /jobs
+ * redirects to /careers/ (301). Brand sites keep their real /jobs pages.
+ */
+add_action( 'template_redirect', function () {
+	if ( 'verto' !== verto_current_brand() ) return;
+	$path = untrailingslashit( (string) parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) );
+	if ( '/jobs' === $path ) {
+		wp_safe_redirect( home_url( '/careers/' ), 301 );
+		exit;
+	}
+} );
