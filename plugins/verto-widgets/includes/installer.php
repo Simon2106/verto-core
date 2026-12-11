@@ -578,7 +578,7 @@ class Verto_Installer {
 	// Principal Consultant | Power & Energy).
 	// 0.22.22 (Alex): Simon/Gary/Charlotte into the team tranche, Megan and
 	// Louis retired, ops ordered after the consultants.
-	const TEAM_STRUCTURE = 'structure-0.22.110';
+	const TEAM_STRUCTURE = 'structure-0.22.114';
 
 	/**
 	 * The client's definitive team structure (Alex Hatfield, Aug 2026).
@@ -621,6 +621,8 @@ class Verto_Installer {
 			// (new branded photos supplied with the request).
 			'Jake Price'       => [ 'brands' => [ 'verto' ], 'tier2' => 'ops', 'tier' => 'ops', 'role' => 'Finance & Administration Lead', 'photo' => 'verto-jake-price-sq.jpg' ],
 			'Alice Fryer'      => [ 'brands' => [ 'verto' ], 'tier2' => 'ops', 'tier' => 'ops', 'role' => 'Talent Acquisition & Operations Lead', 'photo' => 'verto-alice-fryer-sq.jpg' ],
+			// Dec 2026 (Alex, via the photo drop from Lucy): new ops joiner.
+			'Orry Loader'      => [ 'brands' => [ 'verto' ], 'tier2' => 'ops', 'tier' => 'ops', 'role' => 'Learning and Development Lead', 'photo' => 'verto-orry-loader-sq.jpg' ],
 			/* ── The team – Vertek ──
 			   Nov 2026 (Alex): Gary moves out of the Management tranche. ── */
 			'Gary Hunt'        => [ 'linkedin' => 'https://www.linkedin.com/in/gary-hunt-vertopeople/', 'brands' => [ 'vertek' ], 'tier2' => 'vp', 'tier' => 'team', 'role' => 'VP of Sales', 'photo' => 'vertek-gary-hunt-sq.jpg' ],
@@ -774,7 +776,7 @@ class Verto_Installer {
 
 	/** Team-photo batch version – bump when the client sends new treated
 	 *  headshots so existing installs swap them in on their next Rebuild. */
-	const TEAM_PHOTOS = 'photos-0.22.110'; // Dec 2026: Austin Moses joins
+	const TEAM_PHOTOS = 'photos-0.22.114'; // Dec 2026: Orry Loader joins ops
 	// Round 42 (Nov 2026): the client's approved Insights articles, shipped as
 	// assets/blogs/{brand}.json (parsed from their Drive PDF + thumbnail
 	// drops). Bump when a new batch lands; entries are keyed so re-runs
