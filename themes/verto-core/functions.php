@@ -129,3 +129,18 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 } );
+
+/**
+ * Dec 2026 (Alex): unlisted pages (Terms of Business, interview guides)
+ * carry a _verto_noindex meta; keep them out of search engines and the
+ * WP sitemap. They stay reachable only by direct link.
+ */
+add_action( 'wp_head', function () {
+	if ( is_singular() && get_post_meta( get_queried_object_id(), '_verto_noindex', true ) ) {
+		echo '<meta name="robots" content="noindex, nofollow">' . "\n";
+	}
+}, 1 );
+add_filter( 'wp_sitemaps_posts_query_args', function ( $args ) {
+	$args['meta_query'] = array_merge( $args['meta_query'] ?? [], [ [ 'key' => '_verto_noindex', 'compare' => 'NOT EXISTS' ] ] );
+	return $args;
+} );
