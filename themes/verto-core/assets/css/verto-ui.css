@@ -2628,6 +2628,12 @@ body.verto-brand-edison-lux .vbs-story__narr { gap: 1.75rem; }
 
 /* ── Terms of Business viewer (Dec 2026) ───────────────────────────── */
 .verto-tob { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+/* The stock chip colours assume a dark .verto-ink section; this page is
+   light, so inactive chips were white-on-white. Re-pin them to the page
+   foreground here. */
+.verto-tob .verto-chip { color: var(--foreground); border-color: color-mix(in oklab, var(--foreground) 30%, transparent); }
+.verto-tob .verto-chip:hover, .verto-tob .verto-chip:focus { background: color-mix(in oklab, var(--foreground) 8%, transparent); color: var(--foreground); }
+.verto-tob .verto-chip.is-active, .verto-tob .verto-chip.is-active:hover, .verto-tob .verto-chip.is-active:focus { background: var(--accent); border-color: var(--accent); color: var(--ink); }
 .verto-tob__side { position: sticky; top: 6rem; display: flex; flex-direction: column; gap: 0.75rem; }
 .verto-tob__label { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; margin: 0.5rem 0 0; }
 .verto-tob__filters { display: flex; flex-wrap: wrap; gap: 0.5rem; }
