@@ -1262,54 +1262,6 @@ class Verto_Installer {
 		update_post_meta( $id, '_verto_noindex', '1' );
 	}
 
-	private static function create_tob_page(): void {
-		$id = self::upsert_page( 'terms-of-business', 'Terms of Business', [
-			self::section( [
-				self::widget( 'verto-section-intro', [
-					'eyebrow' => 'Legal',
-					'lines'   => [ [ '_id' => self::eid(), 'line' => 'Terms of Business.' ] ],
-					'body'    => 'Our standard recruitment terms. Pick your region, then choose Free Replacement or Rebate terms. Any negotiated rates agreed with your consultant take precedence over the terms shown here.',
-				] ),
-				self::widget( 'verto-tob-viewer' ),
-			], 'verto-container-pad' ),
-		] );
-		update_post_meta( $id, '_verto_noindex', '1' );
-	}
-
-	/* ── INTERVIEW GUIDES (Dec 2026, Alex/Alfie): one unlisted group-site
-	   page at /interview-guides carrying all three candidate resources
-	   (face-to-face, telephone, video) so every brand's template emails
-	   can use a single Verto People hyperlink. Content converted verbatim
-	   from the documents in assets/legal/guides/. ── */
-	private static function create_guides_page(): void {
-		$dir    = dirname( __DIR__ ) . '/assets/legal/guides/';
-		$parts  = [
-			[ 'face-to-face-interview.html', 'How to have a successful face-to-face interview.' ],
-			[ 'telephone-interview.html',    'Telephone interviews.' ],
-			[ 'video-interview.html',        'Video interviews.' ],
-		];
-		$sections = [
-			self::section( [ self::widget( 'verto-section-intro', [
-				'eyebrow' => 'Candidate resources',
-				'lines'   => [ [ '_id' => self::eid(), 'line' => 'Interview guides.' ] ],
-				'body'    => 'Expert recruiter advice from the Verto People team on preparing for face-to-face, telephone and video interviews.',
-			] ) ], 'verto-container-pad' ),
-		];
-		foreach ( $parts as [ $file, $heading ] ) {
-			$html = file_exists( $dir . $file ) ? file_get_contents( $dir . $file ) : '';
-			if ( '' === trim( (string) $html ) ) continue;
-			$sections[] = self::section( [
-				self::widget( 'verto-section-intro', [
-					'eyebrow' => '',
-					'lines'   => [ [ '_id' => self::eid(), 'line' => $heading ] ],
-				] ),
-				self::widget( 'text-editor', [ 'editor' => $html, '_css_classes' => 'verto-prose' ] ),
-			], 'verto-container-pad' );
-		}
-		$id = self::upsert_page( 'interview-guides', 'Interview Guides', $sections );
-		update_post_meta( $id, '_verto_noindex', '1' );
-	}
-
 	private static function seed_internal_jobs( string $brand = 'verto' ): void {
 		$scoped     = 'verto' !== $brand;
 		$opt_ver    = $scoped ? 'verto_installer_jobs_' . $brand : 'verto_installer_jobs';
