@@ -217,9 +217,11 @@ class Verto_Widget_Quote_Band extends \Elementor\Widget_Base {
 					<?php endif; ?>
 					<h2 class="<?php echo esc_attr( $s['heading_size'] ?: 'display-2' ); ?> vbs-band__heading" style="color:<?php echo esc_attr( $fg ); ?>;">
 						<?php
-						echo nl2br( esc_html( $s['heading_pre'] ) );
+						// Dec 2026 (Alfie): .vbs-band__heading is white-space:pre-line,
+						// so nl2br doubled every line break (br + kept newline).
+						echo esc_html( $s['heading_pre'] );
 						if ( $s['heading_accent'] ) {
-							printf( ' <span style="color:var(--brand);">%s</span>', nl2br( esc_html( $s['heading_accent'] ) ) );
+							printf( ' <span style="color:var(--brand);">%s</span>', esc_html( $s['heading_accent'] ) );
 						}
 						if ( $s['heading_post'] ) {
 							printf( '<br />%s', esc_html( $s['heading_post'] ) );

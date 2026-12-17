@@ -116,23 +116,40 @@ get_header();
 				$mins     = max( 1, (int) round( $words / 200 ) );
 				// Round 6, item 3: video stories carry a play badge + "Video" label.
 				$verto_is_video = has_shortcode( $verto_raw, 'video' ) || false !== stripos( $verto_raw, '<video' );
+				// Dec 2026 (Alfie): the archive now gets the same LinkedIn card
+				// treatment as the posts-grid widget – branded "in" tile, LinkedIn
+				// badge, consultant byline, card links straight out to the post.
+				$verto_li_url    = (string) get_post_meta( get_the_ID(), '_verto_external_url', true );
+				$verto_li_author = (string) get_post_meta( get_the_ID(), '_verto_li_author', true );
+				$verto_is_li     = '' !== $verto_li_url;
+				$verto_card_href = $verto_is_li ? $verto_li_url : get_permalink();
+				$verto_card_tgt  = $verto_is_li ? ' target="_blank" rel="noopener"' : '';
+				$verto_card_cat  = $verto_is_li ? 'LinkedIn' : $cat_name;
+				$verto_card_kick = $verto_is_li && $verto_li_author ? $verto_li_author : $verto_kicker;
 				?>
-				<article class="verto-post-card">
+				<article class="verto-post-card<?php echo $verto_is_li ? ' verto-post-card--li' : ''; ?>">
 					<?php // Oct 2026 (Alex): hover-preview for video cards (§16). ?>
 					<?php $verto_vid_src = $verto_is_video && preg_match( '/<video[^>]*\ssrc="([^"]+)"/i', $verto_raw, $vm ) ? $vm[1] : ''; ?>
-					<a class="verto-post-card__media<?php echo $verto_vid_src ? ' verto-hovervid' : ''; ?>" <?php echo $verto_vid_src ? 'data-hover-video="' . esc_url( $verto_vid_src ) . '"' : ''; ?> href="<?php the_permalink(); ?>">
-						<?php if ( has_post_thumbnail() ) { the_post_thumbnail( 'large' ); } ?>
-						<span class="verto-post-card__type"><span class="dot"></span><?php echo $verto_is_video ? 'Video' : 'Article'; ?></span>
-						<?php if ( $verto_is_video ) : ?>
+					<a class="verto-post-card__media<?php echo $verto_vid_src ? ' verto-hovervid' : ''; ?>" <?php echo $verto_vid_src ? 'data-hover-video="' . esc_url( $verto_vid_src ) . '"' : ''; ?> href="<?php echo esc_url( $verto_card_href ); ?>"<?php echo $verto_card_tgt; ?>>
+						<?php if ( has_post_thumbnail() ) {
+							the_post_thumbnail( 'large' );
+						} elseif ( $verto_is_li ) { ?>
+							<span class="verto-post-card__liph" aria-hidden="true">in</span>
+						<?php } ?>
+						<span class="verto-post-card__type"><span class="dot"></span><?php echo $verto_is_li ? 'LinkedIn' : ( $verto_is_video ? 'Video' : 'Article' ); ?></span>
+						<?php if ( $verto_is_video && ! $verto_is_li ) : ?>
 							<span class="verto-post-card__play" aria-hidden="true"></span>
 						<?php endif; ?>
-						<span class="verto-cat-chip verto-cat-chip--dark"><?php echo esc_html( $cat_name ); ?></span>
+						<span class="verto-cat-chip verto-cat-chip--dark"><?php echo esc_html( $verto_card_cat ); ?></span>
 					</a>
 					<div class="verto-post-card__body">
-						<div class="verto-post-card__meta"><span class="verto-post-card__kicker"><?php echo esc_html( $verto_kicker ); ?></span><span>·</span><span><?php echo esc_html( $cat_name ); ?></span></div>
-						<h3 class="verto-post-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+						<?php // Round 50 pattern: drop the meta row when it would just repeat. ?>
+						<?php if ( strtolower( trim( $verto_card_kick ) ) !== strtolower( trim( $verto_card_cat ) ) ) : ?>
+						<div class="verto-post-card__meta"><span class="verto-post-card__kicker"><?php echo esc_html( $verto_card_kick ); ?></span><span>·</span><span><?php echo esc_html( $verto_card_cat ); ?></span></div>
+						<?php endif; ?>
+						<h3 class="verto-post-card__title"><a href="<?php echo esc_url( $verto_card_href ); ?>"<?php echo $verto_card_tgt; ?>><?php the_title(); ?></a></h3>
 						<p class="verto-post-card__excerpt"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 26 ) ); ?></p>
-						<div class="verto-post-card__foot"><span><?php echo esc_html( get_the_date( 'j M Y' ) ); ?> · <?php echo esc_html( $mins ); ?> min read</span><span aria-hidden="true">↗</span></div>
+						<div class="verto-post-card__foot"><span><?php echo $verto_is_li ? 'View on LinkedIn' : esc_html( get_the_date( 'j M Y' ) . ' · ' . $mins . ' min read' ); ?></span><span aria-hidden="true">↗</span></div>
 					</div>
 				</article>
 			<?php endwhile; ?>

@@ -144,3 +144,27 @@ add_filter( 'wp_sitemaps_posts_query_args', function ( $args ) {
 	$args['meta_query'] = array_merge( $args['meta_query'] ?? [], [ [ 'key' => '_verto_noindex', 'compare' => 'NOT EXISTS' ] ] );
 	return $args;
 } );
+
+/**
+ * Dec 2026 (Alex): "how do we get the adverts looking consistent?" Vincere
+ * descriptions arrive with whatever markup each consultant pasted in, so
+ * job adverts render through this normaliser: inline styling and stray
+ * wrappers go, headings flatten to h3, and the page typography does the
+ * rest. True consistency of wording still needs a shared advert template
+ * in Vincere; this fixes the visual side.
+ */
+function verto_job_clean_html( string $html ): string {
+	// strip presentational attributes
+	$html = preg_replace( '/\s(?:style|class|id|dir|lang|align|face|color|size)="[^"]*"/i', '', $html );
+	// unwrap span/font/div wrappers but keep their text
+	$html = preg_replace( '/<\/?(?:span|font)[^>]*>/i', '', $html );
+	// legacy tags to semantic ones
+	$html = preg_replace( '/<(\/?)b>/i', '<$1strong>', $html );
+	$html = preg_replace( '/<(\/?)i>/i', '<$1em>', $html );
+	// all heading levels flatten to h3 so no advert shouts louder than another
+	$html = preg_replace( '/<(\/?)h[1-6]>/i', '<$1h3>', $html );
+	// collapse runs of breaks and empty paragraphs
+	$html = preg_replace( '/(?:<br[^>]*>\s*){2,}/i', '<br />', $html );
+	$html = preg_replace( '/<p>(?:\s|&nbsp;|<br[^>]*>)*<\/p>/i', '', $html );
+	return $html;
+}

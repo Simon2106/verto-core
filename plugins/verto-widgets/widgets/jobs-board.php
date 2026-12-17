@@ -453,8 +453,9 @@ class Verto_Widget_Jobs_Board extends \Elementor\Widget_Base {
 						<?php endif; ?>
 						<?php if ( $client ) : ?>
 							<?php // Round 55 (Alex): USA / Europe instead of every location.
-							      // Dec 2026 (Alex): always shown on client boards. ?>
-							<?php if ( true ) : ?>
+							      // Dec 2026 (Alex): always shown on client boards.
+							      // Dec 2026 (Alfie): except Edison Lux – USA only. ?>
+							<?php if ( 'edison-lux' !== $brand_scope ) : ?>
 							<div class="verto-jobs__group">
 								<div class="verto-jobs__grouplabel">Region</div>
 								<div class="verto-jobs__chips" data-filter-group="region">

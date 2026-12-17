@@ -692,7 +692,7 @@ class Verto_Applications {
 				</label>
 			</div>
 			<label class="verto-apply-field">A short message
-				<textarea name="verto_message" rows="4" maxlength="5000" placeholder="Current desk, billings, what you're looking for – whatever you'd tell us over coffee."></textarea>
+				<textarea name="verto_message" rows="4" maxlength="5000" placeholder="Tell us a little about yourself and why this role is a fit."></textarea>
 			</label>
 			<label class="verto-apply-field verto-apply-field--file">CV * <span class="verto-apply-field__hint">(PDF or Word, max 5&nbsp;MB)</span>
 				<input type="file" name="verto_cv" required accept=".pdf,.doc,.docx" />

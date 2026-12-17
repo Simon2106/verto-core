@@ -229,7 +229,8 @@ get_header();
 				<span class="verto-jobs__eyebrow">The role</span>
 				<div class="verto-prose verto-jobadvert__body verto-jobadvert__body--xl">
 					<?php
-					$verto_job_content = apply_filters( 'the_content', $verto_job->post_content );
+					// Dec 2026 (Alex): normalise per-consultant Vincere markup first.
+					$verto_job_content = apply_filters( 'the_content', verto_job_clean_html( (string) $verto_job->post_content ) );
 					if ( trim( wp_strip_all_tags( (string) $verto_job_content ) ) ) {
 						echo $verto_job_content; // phpcs:ignore WordPress.Security.EscapeOutput -- post_content through the_content filters
 					} else {

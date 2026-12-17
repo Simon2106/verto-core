@@ -65,7 +65,7 @@ $verto_is_brand_site = 'verto' !== $verto_brand;
 					<li><a href="mailto:hello@vertogroup.com">hello@vertogroup.com</a></li>
 					<?php // Dec 2026 (Alex): office number on every site. ?>
 					<li><a href="tel:+442392985450">02392 985 450</a></li>
-					<li><a href="#">LinkedIn</a></li>
+					<li><a href="<?php echo esc_url( get_option( 'verto_linkedin_url', 'https://www.linkedin.com/company/verto-people/' ) ); ?>" target="_blank" rel="noopener">LinkedIn</a></li>
 				</ul>
 			</div>
 		</div>

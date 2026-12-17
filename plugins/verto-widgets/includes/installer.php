@@ -783,7 +783,7 @@ class Verto_Installer {
 	// assets/blogs/{brand}.json (parsed from their Drive PDF + thumbnail
 	// drops). Bump when a new batch lands; entries are keyed so re-runs
 	// never duplicate.
-	const BLOG_POSTS  = 'blogs-0.22.95';
+	const BLOG_POSTS  = 'blogs-0.22.118'; // Dec 2026 (Alfie): bullet lists un-h3'd in two Edison articles
 
 	/**
 	 * Versioned team-photo migration. Round 9, item 22 (photos-0.21.0): the
@@ -1230,6 +1230,38 @@ class Verto_Installer {
 	   filter and Free Replacement / Rebate toggle. Deliberately unlisted:
 	   no menu entry, and the theme marks it noindex. The consultants link
 	   to it from CV-send template emails. ── */
+	private static function create_tob_page(): void {
+		$id = self::upsert_page( 'terms-of-business', 'Terms of Business', [
+			self::section( [
+				self::widget( 'verto-section-intro', [
+					'eyebrow' => 'Legal',
+					'lines'   => [ [ '_id' => self::eid(), 'line' => 'Terms of Business.' ] ],
+					'body'    => 'Our standard recruitment terms. Pick your region, then choose Free Replacement or Rebate terms. Any negotiated rates agreed with your consultant take precedence over the terms shown here.',
+				] ),
+				self::widget( 'verto-tob-viewer' ),
+			], 'verto-container-pad' ),
+		] );
+		update_post_meta( $id, '_verto_noindex', '1' );
+	}
+
+	/* ── INTERVIEW GUIDES (Dec 2026, Alex/Alfie): one unlisted group-site
+	   page at /interview-guides. Dec 17 (Alex): one-line intro, and a chip
+	   filter like the Terms of Business page instead of stacked sections.
+	   Guide text converted verbatim into assets/legal/guides/. ── */
+	private static function create_guides_page(): void {
+		$id = self::upsert_page( 'interview-guides', 'Interview Guides', [
+			self::section( [
+				self::widget( 'verto-section-intro', [
+					'eyebrow' => 'Candidate resources',
+					'lines'   => [ [ '_id' => self::eid(), 'line' => 'Interview guides.' ] ],
+					'body'    => 'Expert advice from the Verto People team.',
+				] ),
+				self::widget( 'verto-guides-viewer' ),
+			], 'verto-container-pad' ),
+		] );
+		update_post_meta( $id, '_verto_noindex', '1' );
+	}
+
 	private static function create_tob_page(): void {
 		$id = self::upsert_page( 'terms-of-business', 'Terms of Business', [
 			self::section( [
